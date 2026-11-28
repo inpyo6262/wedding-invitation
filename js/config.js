@@ -17,7 +17,7 @@ const CONFIG = {
     // 계좌는 여러 개 넣을 수 있습니다. number 가 비어 있으면 그 줄은 표시되지 않습니다.
     // label 에 이미 이름이 들어가므로 예금주는 따로 표시하지 않습니다.
     accounts: [
-      { label: '신랑 홍인표',   bank: '', number: '', kakaopay: '' },
+      { label: '신랑 홍인표',   bank: '국민', number: '865102-04-085363', kakaopay: '' },
       { label: '아버지 홍태훈', bank: '농협', number: '312-01090404-61', kakaopay: '' },
       { label: '어머니 유필순', bank: '국민', number: '402601-04-027400', kakaopay: '' }
     ],
