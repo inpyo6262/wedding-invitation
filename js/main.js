@@ -3,6 +3,9 @@
    config.js 의 CONFIG 값을 읽어 화면을 그립니다.
    ============================================================ */
 (function () {
+  /* js 가 살아 있다는 표시. 이게 없으면 css 가 모든 내용을 그냥 보여줍니다. */
+  document.documentElement.classList.add('js');
+
   'use strict';
 
   var C = window.CONFIG;
@@ -72,7 +75,10 @@
   /* ---------- 이미지 로드 실패 처리 ---------- */
   function setImg(img, src) {
     img.addEventListener('error', function () { img.classList.add('is-missing'); });
-    img.addEventListener('load', function () { img.classList.remove('is-missing'); });
+    img.addEventListener('load', function () {
+      img.classList.remove('is-missing');
+      img.classList.add('is-loaded');
+    });
     img.src = src;
   }
 
@@ -665,21 +671,35 @@
     items.forEach(function (i) { io.observe(i); });
   }
 
-  /* ---------- 시작 ---------- */
-  renderHead();
-  renderHero();
-  renderGreeting();
-  renderContact();
-  renderDate();
-  renderGallery();
-  bindLightbox();
-  renderLocation();
-  renderInfo();
-  renderSnap();
-  renderAccounts();
-  renderFooter();
-  bindModals();
-  bindCopyButtons();
-  bindShare();
-  bindReveal();
+  /* ---------- 시작 ----------
+     한 군데가 터져도 나머지는 그려지도록 따로따로 실행합니다.
+     예전 html 이 브라우저에 캐시된 채로 새 js 가 실행되면
+     js 가 찾는 요소가 없어서 터질 수 있는데, 그때 화면 전체가
+     하얗게 비어버리는 일을 막습니다. */
+  function step(name, fn) {
+    try { fn(); }
+    catch (e) {
+      if (window.console && console.error) console.error('[' + name + ']', e);
+    }
+  }
+
+  step('머리말', renderHead);
+  step('메인 사진', renderHero);
+  step('인사말', renderGreeting);
+  step('연락처', renderContact);
+  step('날짜', renderDate);
+  step('갤러리', renderGallery);
+  step('사진 확대', bindLightbox);
+  step('오시는 길', renderLocation);
+  step('안내 사항', renderInfo);
+  step('우리의 스냅', renderSnap);
+  step('마음 전하실 곳', renderAccounts);
+  step('푸터', renderFooter);
+  step('모달', bindModals);
+  step('복사 버튼', bindCopyButtons);
+  step('공유', bindShare);
+
+  /* 이것만은 반드시 실행되어야 합니다.
+     안 하면 모든 섹션이 opacity:0 인 채로 남아 흰 화면이 됩니다. */
+  step('나타나기', bindReveal);
 })();

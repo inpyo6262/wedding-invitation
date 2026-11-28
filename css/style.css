@@ -107,10 +107,12 @@ a{color:inherit;}
 }
 
 /* ---------- 리빌 애니메이션 ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
-.reveal.in{opacity:1;transform:none;}
+/* js 가 돌 때만 숨겼다가 나타냅니다.
+   js 가 실패하면 .js 가 안 붙어서 내용이 그냥 보입니다. */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
+.js .reveal.in{opacity:1;transform:none;}
 @media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none;}
+  .js .reveal{opacity:1;transform:none;transition:none;}
 }
 
 /* ---------- 사진 플레이스홀더 ---------- */
@@ -141,7 +143,11 @@ a{color:inherit;}
   width:100%;
   height:auto;
   display:block;
+  /* 사진이 내려오기 전에 자리를 잡아둡니다. 안 그러면 첫 화면이
+     잠깐 텅 비어 '안 열린다'고 느껴집니다. 실제 사진이 오면 풀립니다. */
+  aspect-ratio:3/4;
 }
+.hero__img.is-loaded{aspect-ratio:auto;}
 /* 사진이 없을 때만 자리를 잡아둡니다 */
 .hero__img.is-missing{
   opacity:0;
