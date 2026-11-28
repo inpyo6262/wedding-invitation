@@ -365,14 +365,6 @@
       tw.appendChild(item);
     });
 
-    /* 주차 안내 — 따로 한 섹션 */
-    var pk = w.parking || {};
-    if (pk.lines && pk.lines.length) {
-      $('secPark').hidden = false;
-      if (pk.title) $('parkTitle').textContent = pk.title;
-      $('parkList').innerHTML = pk.lines
-        .map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
-    }
 
     /* 카카오맵 (키가 있을 때만) */
     if (C.kakao.mapKey && w.lat && w.lng) loadKakaoMap();
