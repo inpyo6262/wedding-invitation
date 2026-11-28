@@ -102,7 +102,8 @@ const CONFIG = {
   /* ---------- 5. 사진 ---------- */
   photos: {
     main: 'images/main.jpg',              // 메인 사진 (잘리지 않고 그대로 나옵니다)
-    galleryPath: 'images/gallery/',       // images/gallery/1.jpg ~ N.jpg
+    galleryPath: 'images/gallery/',       // 눌러서 크게 볼 때 쓰는 사진
+    thumbPath: 'images/gallery/thumb/',   // 격자에 쓰는 작은 사진 (비우면 큰 사진을 씁니다)
     galleryExt: '.jpg',
     galleryCount: 12
   },

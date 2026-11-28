@@ -242,6 +242,9 @@
     var VISIBLE = 9;
     for (var i = 1; i <= n; i++) {
       var src = C.photos.galleryPath + i + C.photos.galleryExt;
+      /* 격자에는 작은 사진을 씁니다. 12장을 한꺼번에 띄우므로
+         여기서 큰 사진을 쓰면 첫 로딩이 몇 배로 무거워집니다. */
+      var thumb = (C.photos.thumbPath || C.photos.galleryPath) + i + C.photos.galleryExt;
       galSrcs.push(src);
       var cell = el('button', 'gal__cell' + (i > VISIBLE ? ' is-hidden' : ''));
       cell.type = 'button';
@@ -250,7 +253,7 @@
       var img = new Image();
       img.alt = '웨딩 사진 ' + i;
       img.loading = 'lazy';
-      setImg(img, src);
+      setImg(img, thumb);
       cell.appendChild(img);
       if (!(C.protect && C.protect.noLightbox)) {
         (function (idx) {
