@@ -96,9 +96,13 @@
      2. 메인 사진
      ============================================================ */
   function renderHero() {
-    setImg($('mainPhoto'), C.photos.main);
+    var img = $('mainPhoto');
+    /* 첫 화면은 폰 비율에 맞춰 사진을 잘라 채웁니다.
+       얼굴이 잘리면 config 의 photos.mainFocus 로 조절합니다. */
+    if (C.photos.mainFocus) img.style.objectPosition = C.photos.mainFocus;
+    setImg(img, C.photos.main);
     $('heroNames').innerHTML = esc(C.groom.name) + ' &nbsp;·&nbsp; ' + esc(C.bride.name);
-    $('heroWhen').innerHTML = DATE_DOT + ' ' + DOW_EN[WD.getDay()] + '<br>' + TIME_KO;
+    $('heroWhen').innerHTML = DATE_DOT + ' ' + DOW_EN[WD.getDay()] + ' &nbsp;·&nbsp; ' + TIME_KO;
     $('heroWhere').textContent = PLACE;
   }
 
@@ -376,6 +380,120 @@
   }
 
   /* ============================================================
+     7. 안내 사항 (탭 · 좌우로 쓸어넘기기)
+     ============================================================ */
+  function renderInfo() {
+    var cfg = C.info || {};
+    /* 내용이 있는 탭만 보여줍니다 */
+    var tabs = (cfg.tabs || []).filter(function (t) {
+      return (t.lines && t.lines.length) || t.image;
+    });
+    if (!tabs.length) return;                 /* 전부 비었으면 섹션 자체를 숨깁니다 */
+
+    $('secInfo').hidden = false;
+    if (cfg.title) $('infoTitle').textContent = cfg.title;
+
+    var tabWrap = $('infoTabs');
+    var paneWrap = $('infoPanes');
+    var dotWrap = $('infoDots');
+    var btns = [];
+    var dots = [];
+
+    /* 탭이 하나뿐이면 탭 막대와 점은 필요 없습니다 */
+    var single = tabs.length === 1;
+    if (single) { tabWrap.hidden = true; dotWrap.hidden = true; }
+
+    tabs.forEach(function (t, i) {
+      if (!single) {
+        var b = el('button', 'tab', esc(t.label || ''));
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function () { go(i); });
+        tabWrap.appendChild(b);
+        btns.push(b);
+
+        var d = el('span', 'dot' + (i === 0 ? ' on' : ''));
+        dotWrap.appendChild(d);
+        dots.push(d);
+      }
+
+      var pane = el('div', 'pane');
+      var html = '';
+      if (t.image) {
+        html += '<figure class="pane__photo ph"><img alt="' + esc(t.label || '') + '"></figure>';
+      }
+      if (t.lines && t.lines.length) {
+        html += '<ul class="pane__list">' +
+          t.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
+          '</ul>';
+      } else {
+        html += '<p class="pane__empty">준비 중입니다.</p>';
+      }
+      pane.innerHTML = html;
+      if (t.image) setImg(pane.querySelector('img'), t.image);
+      paneWrap.appendChild(pane);
+    });
+
+    if (single) return;
+
+    function mark(i) {
+      btns.forEach(function (b, n) { b.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      dots.forEach(function (d, n) { d.classList.toggle('on', n === i); });
+    }
+    function go(i) {
+      paneWrap.scrollTo({ left: paneWrap.clientWidth * i, behavior: 'smooth' });
+      mark(i);
+    }
+
+    /* 손가락으로 넘겼을 때도 탭이 따라오도록 */
+    var tick;
+    paneWrap.addEventListener('scroll', function () {
+      clearTimeout(tick);
+      tick = setTimeout(function () {
+        var w = paneWrap.clientWidth;
+        if (!w) return;
+        mark(Math.round(paneWrap.scrollLeft / w));
+      }, 70);
+    }, { passive: true });
+  }
+
+  /* ============================================================
+     8. 우리의 스냅 (하객 사진)
+     ============================================================ */
+  function renderSnap() {
+    var s = C.snap || {};
+    if (!s.enabled) return;
+    $('secSnap').hidden = false;
+
+    if (s.title) $('snapTitle').textContent = s.title;
+    $('snapDesc').textContent = s.desc || '';
+    $('snapNotice').textContent = s.notice || '';
+    $('snapHeading').textContent = s.heading || '';
+    $('snapPrize').textContent = s.prize || '';
+    $('snapFoot').textContent = s.footnote || '';
+
+    if (s.photo) {
+      $('snapPhoto').hidden = false;
+      setImg($('snapImg'), s.photo);
+    }
+
+    $('snapList').innerHTML = (s.lines || [])
+      .map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+
+    var btn = $('snapBtn');
+    if (s.uploadUrl) {
+      btn.textContent = s.uploadLabel || '사진 올리기';
+      btn.addEventListener('click', function () {
+        window.open(s.uploadUrl, '_blank', 'noopener');
+      });
+    } else {
+      btn.textContent = '준비 중입니다';
+      btn.disabled = true;
+    }
+  }
+
+  /* ============================================================
      7. 마음 전하실 곳
      ============================================================ */
   function renderAccounts() {
@@ -551,6 +669,8 @@
   renderGallery();
   bindLightbox();
   renderLocation();
+  renderInfo();
+  renderSnap();
   renderAccounts();
   renderFooter();
   bindModals();

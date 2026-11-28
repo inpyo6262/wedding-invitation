@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <title>홍인표 ♥ 황주은 결혼합니다</title>
 
@@ -37,27 +37,23 @@
 
 <div class="page">
 
-  <!-- ===== 1. 인트로 ===== -->
+  <!-- ===== 1. 메인 사진 (첫 화면을 꽉 채웁니다) ===== -->
+  <section class="hero">
+    <img class="hero__img" id="mainPhoto" alt="웨딩 사진">
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__text">
+      <p class="hero__en">the wedding ceremony</p>
+      <p class="hero__names" id="heroNames"></p>
+      <p class="hero__when" id="heroWhen"></p>
+      <p class="hero__where" id="heroWhere"></p>
+    </div>
+    <div class="hero__down" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ===== 2. 인트로 ===== -->
   <section class="sec sec--intro reveal">
     <p class="script script--lg" id="introScript">Invite you</p>
     <p class="intro__sub" id="introSub">소중한 당신을 초대합니다.</p>
-  </section>
-
-  <!-- ===== 2. 메인 사진 ===== -->
-  <section class="sec sec--hero reveal">
-    <div class="hero">
-      <div class="hero__side">
-        <p class="hero__en">the<br>wedding<br>ceremony</p>
-        <div class="hero__meta">
-          <p class="hero__names" id="heroNames"></p>
-          <p class="hero__when" id="heroWhen"></p>
-          <p class="hero__where" id="heroWhere"></p>
-        </div>
-      </div>
-      <figure class="hero__photo ph">
-        <img id="mainPhoto" alt="웨딩 사진">
-      </figure>
-    </div>
   </section>
 
   <!-- ===== 3. 인사말 ===== -->
@@ -136,7 +132,32 @@
     <div class="transport" id="transport"></div>
   </section>
 
-  <!-- ===== 7. 마음 전하실 곳 ===== -->
+  <!-- ===== 7. 안내 사항 (탭 · 좌우로 넘길 수 있습니다) ===== -->
+  <section class="sec sec--info reveal" id="secInfo" hidden>
+    <h2 class="title" id="infoTitle">안내 사항</h2>
+    <div class="tabs" id="infoTabs" role="tablist"></div>
+    <div class="panes" id="infoPanes"></div>
+    <div class="dots" id="infoDots" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== 8. 우리의 스냅 ===== -->
+  <section class="sec sec--snap reveal" id="secSnap" hidden>
+    <h2 class="title" id="snapTitle">우리의 스냅</h2>
+    <p class="snap__desc" id="snapDesc"></p>
+    <figure class="snap__photo ph" id="snapPhoto" hidden>
+      <img id="snapImg" alt="">
+    </figure>
+    <div class="snap__card">
+      <p class="snap__notice" id="snapNotice"></p>
+      <p class="snap__heading" id="snapHeading"></p>
+      <ol class="snap__list" id="snapList"></ol>
+      <p class="snap__prize" id="snapPrize"></p>
+    </div>
+    <button class="btn btn--solid" id="snapBtn" type="button"></button>
+    <p class="snap__foot" id="snapFoot"></p>
+  </section>
+
+  <!-- ===== 9. 마음 전하실 곳 ===== -->
   <section class="sec sec--acc reveal" id="secAcc">
     <h2 class="title">마음 전하실 곳</h2>
     <p class="acc__desc">
@@ -148,7 +169,7 @@
     <div class="wreath" id="wreath"></div>
   </section>
 
-  <!-- ===== 8. 방명록 ===== -->
+  <!-- ===== 10. 방명록 ===== -->
   <section class="sec sec--gb reveal">
     <h2 class="script">guestbook</h2>
     <p class="gb__desc">신랑 신부에게 축하의 말을 남겨주세요.</p>
@@ -157,7 +178,7 @@
     <div class="gb__pager" id="gbPager"></div>
   </section>
 
-  <!-- ===== 9. 푸터 ===== -->
+  <!-- ===== 11. 푸터 ===== -->
   <footer class="sec sec--foot reveal">
     <p class="foot__msg">행복하게 잘 살겠습니다.</p>
     <p class="script script--md" id="footNames"></p>
