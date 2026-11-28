@@ -252,9 +252,14 @@
       img.loading = 'lazy';
       setImg(img, src);
       cell.appendChild(img);
-      (function (idx) {
-        cell.addEventListener('click', function () { openLb(idx); });
-      })(i - 1);
+      if (!(C.protect && C.protect.noLightbox)) {
+        (function (idx) {
+          cell.addEventListener('click', function () { openLb(idx); });
+        })(i - 1);
+      } else {
+        cell.removeAttribute('aria-label');
+        cell.disabled = true;
+      }
       wrap.appendChild(cell);
     }
 
@@ -675,6 +680,46 @@
     items.forEach(function (i) { io.observe(i); });
   }
 
+  /* ============================================================
+     사진 보호
+     ------------------------------------------------------------
+     완벽한 차단은 불가능합니다. 화면 캡처와 주소 직접 입력은
+     어떤 방법으로도 막을 수 없습니다. 여기서 하는 일은
+     '길게 눌렀더니 저장됐다' 같은 실수를 줄이는 정도입니다.
+     ============================================================ */
+  function bindProtect() {
+    var pr = C.protect || {};
+
+    if (pr.noSave) {
+      document.documentElement.classList.add('no-save');
+      /* 길게 누르기 / 오른쪽 클릭 */
+      document.addEventListener('contextmenu', function (e) {
+        /* 지도는 그대로 두고 우리 사진에만 겁니다 */
+        if (e.target && e.target.tagName === 'IMG' && !e.target.closest('#map')) {
+          e.preventDefault();
+        }
+      });
+      /* 끌어다 놓기로 빼내기 */
+      document.addEventListener('dragstart', function (e) {
+        if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+      });
+    }
+
+    if (pr.noZoom) {
+      document.documentElement.classList.add('no-zoom');
+      /* 아이폰 사파리는 meta 태그를 무시하므로 손가락 동작을 직접 막습니다 */
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { e.preventDefault(); });
+      });
+      /* 두 손가락으로 벌리는 동작 */
+      document.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      /* 두 번 눌러 확대되는 동작은 css 의 touch-action 으로 막습니다.
+         js 로 막으면 버튼을 연달아 누를 때 두 번째가 안 먹힙니다. */
+    }
+  }
+
   /* ---------- 시작 ----------
      한 군데가 터져도 나머지는 그려지도록 따로따로 실행합니다.
      예전 html 이 브라우저에 캐시된 채로 새 js 가 실행되면
@@ -702,6 +747,7 @@
   step('모달', bindModals);
   step('복사 버튼', bindCopyButtons);
   step('공유', bindShare);
+  step('사진 보호', bindProtect);
 
   /* 이것만은 반드시 실행되어야 합니다.
      안 하면 모든 섹션이 opacity:0 인 채로 남아 흰 화면이 됩니다. */

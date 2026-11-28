@@ -139,13 +139,22 @@ const CONFIG = {
     ]
   },
 
-  /* ---------- 8. 배경음악 (사용 안 함) ---------- */
+  /* ---------- 8. 사진 보호 ---------- */
+  // 완벽한 차단은 불가능합니다. 캡처와 주소 직접 입력은 어떤 방법으로도 못 막습니다.
+  // '실수로 저장되는 일'과 '무심코 확대하는 일'을 줄이는 정도로 생각하세요.
+  protect: {
+    noZoom: true,      // 손가락으로 벌려서 확대 / 두 번 눌러 확대 막기
+    noSave: true,      // 길게 눌러 저장 / 오른쪽 클릭 / 끌어다 놓기 막기
+    noLightbox: true   // 갤러리 사진을 눌러도 크게 안 열리게
+  },
+
+  /* ---------- 9. 배경음악 (사용 안 함) ---------- */
   bgm: {
     enabled: false,
     src: 'assets/bgm.mp3'
   },
 
-  /* ---------- 9. 카카오 (선택) ---------- */
+  /* ---------- 10. 카카오 (선택) ---------- */
   kakao: {
     jsKey: '5aed5c4fb377d084285e8fd03d3f3ca1',     // 카카오 JavaScript 키 → 넣으면 카카오톡 공유 활성화
     mapKey: '5aed5c4fb377d084285e8fd03d3f3ca1',    // 카카오맵 JavaScript 키 → 넣으면 실제 지도 표시
@@ -153,7 +162,7 @@ const CONFIG = {
     shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg'
   },
 
-  /* ---------- 10. Firebase 방명록 ---------- */
+  /* ---------- 11. Firebase 방명록 ---------- */
   // Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹) 의 값입니다.
   // 이 키들은 웹에 공개되는 값이며, 실제 보안은 firestore.rules 가 담당합니다.
   firebase: {
