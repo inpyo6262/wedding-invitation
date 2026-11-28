@@ -525,6 +525,13 @@ a{color:inherit;}
 }
 .acc__group.open .acc__body{grid-template-rows:1fr;}
 .acc__inner{overflow:hidden;}
+.acc__empty{
+  margin:0;
+  padding:18px 2px;
+  text-align:center;
+  font-size:13.5px;
+  color:var(--ink-faint);
+}
 .acc__item{
   border-top:1px solid var(--line);
   padding:14px 18px;

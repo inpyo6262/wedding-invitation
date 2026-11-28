@@ -15,10 +15,11 @@ const CONFIG = {
     father: { name: '홍태훈', phone: '010-6886-5900', late: false }, // late:true 면 '故'
     mother: { name: '유필순', phone: '010-3480-6262', late: false },
     // 계좌는 여러 개 넣을 수 있습니다. number 가 비어 있으면 그 줄은 표시되지 않습니다.
+    // label 에 이미 이름이 들어가므로 예금주는 따로 표시하지 않습니다.
     accounts: [
-      { label: '신랑 홍인표',   bank: '', number: '', holder: '홍인표', kakaopay: '' },
-      { label: '아버지 홍태훈', bank: '농협', number: '312-01090404-61', holder: '홍태훈', kakaopay: '' },
-      { label: '어머니 유필순', bank: '국민', number: '402601-04-027400', holder: '유필순', kakaopay: '' }
+      { label: '신랑 홍인표',   bank: '', number: '', kakaopay: '' },
+      { label: '아버지 홍태훈', bank: '농협', number: '312-01090404-61', kakaopay: '' },
+      { label: '어머니 유필순', bank: '국민', number: '402601-04-027400', kakaopay: '' }
     ],
     wreathUrl: '' // 화환 보내기 링크 (없으면 '')
   },
@@ -32,9 +33,9 @@ const CONFIG = {
     father: { name: '황동한', phone: '', late: false },
     mother: { name: '김혜란', phone: '', late: false },
     accounts: [
-      { label: '신부 황주은',   bank: '', number: '', holder: '황주은', kakaopay: '' },
-      { label: '아버지 황동한', bank: '', number: '', holder: '황동한', kakaopay: '' },
-      { label: '어머니 김혜란', bank: '', number: '', holder: '김혜란', kakaopay: '' }
+      { label: '신부 황주은',   bank: '', number: '', kakaopay: '' },
+      { label: '아버지 황동한', bank: '', number: '', kakaopay: '' },
+      { label: '어머니 김혜란', bank: '', number: '', kakaopay: '' }
     ],
     wreathUrl: ''
   },
@@ -121,7 +122,7 @@ const CONFIG = {
       '가족 · 친구들과 함께한 순간',
       '여러분들의 사진'
     ],
-    prize: '가장 멋진 컷을 남겨주신 분께 맛있는 밥 한 끼 쏩니다 🎁',
+    prize: '',                      // 한 줄 더 넣고 싶을 때 쓰세요 (비우면 안 나옵니다)
     footnote: '올려주신 사진은 신랑 신부만 볼 수 있습니다.',
     uploadUrl: '',                  // 사진 받을 주소
     uploadLabel: '사진 · 영상 올리기'

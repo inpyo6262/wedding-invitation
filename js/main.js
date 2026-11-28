@@ -523,10 +523,10 @@
       document.querySelector('.acc__desc').hidden = true;
       document.querySelector('#secAcc .title').textContent = '축하 화환 보내기';
     }
+    /* 양쪽 칸은 항상 만듭니다. 아직 계좌가 없으면 '준비 중'으로 둡니다. */
     [['신랑측', C.groom], ['신부측', C.bride]].forEach(function (pair) {
       var label = pair[0], p = pair[1];
       var list = (p.accounts || []).filter(function (a) { return a.number; });
-      if (!list.length) return;
 
       var g = el('div', 'acc__group');
       var btn = el('button', 'acc__btn',
@@ -535,6 +535,11 @@
 
       var body = el('div', 'acc__body');
       var inner = el('div', 'acc__inner');
+
+      if (!list.length) {
+        inner.appendChild(el('p', 'acc__empty', '준비 중입니다.'));
+      }
+
       list.forEach(function (a) {
         var item = el('div', 'acc__item');
         var full = a.bank + ' ' + a.number;   /* 화면 표시용 — 복사는 번호만 */
@@ -542,7 +547,6 @@
           '<p class="acc__role">' + esc(a.label || '') + '</p>' +
           '<p class="acc__num"><span class="txt">' + esc(full) + '</span>' +
           '<button class="copy" type="button">복사</button></p>' +
-          '<p class="acc__role" style="margin-top:4px">예금주 ' + esc(a.holder || '') + '</p>' +
           (a.kakaopay ? '<a class="acc__kakao" href="' + esc(a.kakaopay) + '" target="_blank" rel="noopener">카카오페이로 송금</a>' : '');
         item.querySelector('.copy').addEventListener('click', function () {
           copyText(a.number, '계좌번호가 복사되었습니다');
