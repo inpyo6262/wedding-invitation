@@ -145,7 +145,7 @@ const CONFIG = {
   protect: {
     noZoom: true,      // 손가락으로 벌려서 확대 / 두 번 눌러 확대 막기
     noSave: true,      // 길게 눌러 저장 / 오른쪽 클릭 / 끌어다 놓기 막기
-    noLightbox: true   // 갤러리 사진을 눌러도 크게 안 열리게
+    noLightbox: false  // true 면 갤러리 사진을 눌러도 크게 안 열립니다
   },
 
   /* ---------- 9. 배경음악 (사용 안 함) ---------- */
