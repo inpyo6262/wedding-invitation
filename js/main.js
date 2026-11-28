@@ -96,11 +96,7 @@
      2. 메인 사진
      ============================================================ */
   function renderHero() {
-    var img = $('mainPhoto');
-    /* 첫 화면은 폰 비율에 맞춰 사진을 잘라 채웁니다.
-       얼굴이 잘리면 config 의 photos.mainFocus 로 조절합니다. */
-    if (C.photos.mainFocus) img.style.objectPosition = C.photos.mainFocus;
-    setImg(img, C.photos.main);
+    setImg($('mainPhoto'), C.photos.main);
     $('heroNames').innerHTML = esc(C.groom.name) + ' &nbsp;·&nbsp; ' + esc(C.bride.name);
     $('heroWhen').innerHTML = DATE_DOT + ' ' + DOW_EN[WD.getDay()] + ' &nbsp;·&nbsp; ' + TIME_KO;
     $('heroWhere').textContent = PLACE;
@@ -348,17 +344,35 @@
       bw.appendChild(a);
     });
 
-    /* 교통편 */
+    /* 교통편 — 줄이 많아서 눌러야 펼쳐집니다 */
     var tw = $('transport');
     (w.transport || []).forEach(function (t) {
       var item = el('div', 'transport__item');
       item.innerHTML =
-        '<p class="transport__head"><span class="ico">' + esc(t.icon || '') + '</span>' + esc(t.title) + '</p>' +
-        '<ul class="transport__list">' +
+        '<button class="transport__head" type="button" aria-expanded="false">' +
+          '<span class="ico">' + esc(t.icon || '') + '</span>' +
+          '<span class="transport__title">' + esc(t.title) + '</span>' +
+          '<span class="arw">▼</span>' +
+        '</button>' +
+        '<div class="transport__body"><ul class="transport__list">' +
         (t.lines || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
-        '</ul>';
+        '</ul></div>';
+      var head = item.querySelector('.transport__head');
+      head.addEventListener('click', function () {
+        var open = item.classList.toggle('open');
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
       tw.appendChild(item);
     });
+
+    /* 주차 안내 — 따로 한 섹션 */
+    var pk = w.parking || {};
+    if (pk.lines && pk.lines.length) {
+      $('secPark').hidden = false;
+      if (pk.title) $('parkTitle').textContent = pk.title;
+      $('parkList').innerHTML = pk.lines
+        .map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    }
 
     /* 카카오맵 (키가 있을 때만) */
     if (C.kakao.mapKey && w.lat && w.lng) loadKakaoMap();
@@ -384,11 +398,10 @@
      ============================================================ */
   function renderInfo() {
     var cfg = C.info || {};
-    /* 내용이 있는 탭만 보여줍니다 */
-    var tabs = (cfg.tabs || []).filter(function (t) {
-      return (t.lines && t.lines.length) || t.image;
-    });
-    if (!tabs.length) return;                 /* 전부 비었으면 섹션 자체를 숨깁니다 */
+    /* 여기 적힌 탭은 내용이 없어도 전부 나옵니다.
+       탭을 없애려면 config 의 info.tabs 에서 지우세요. */
+    var tabs = (cfg.tabs || []).filter(function (t) { return t.label; });
+    if (!tabs.length) return;
 
     $('secInfo').hidden = false;
     if (cfg.title) $('infoTitle').textContent = cfg.title;

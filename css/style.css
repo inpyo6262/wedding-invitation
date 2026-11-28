@@ -63,6 +63,7 @@ a{color:inherit;}
 .sec--date,
 .sec--gallery,
 .sec--loc,
+.sec--park,
 .sec--info,
 .sec--snap,
 .sec--acc,
@@ -126,23 +127,24 @@ a{color:inherit;}
 .ph > img.is-missing{opacity:0;}
 
 /* ---------- 1. 메인 사진 (첫 화면 전체) ---------- */
+/* 사진 좌우가 잘리지 않도록, 사진 비율 그대로 가로를 꽉 채웁니다.
+   그래서 높이는 사진이 정합니다. (폰 화면보다 짧을 수도, 길 수도 있습니다) */
 .hero{
   position:relative;
   width:100%;
-  height:100svh;            /* 주소창을 뺀 실제 화면 높이 */
-  min-height:560px;
-  max-height:980px;
   overflow:hidden;
-  background:#e9e2db;
-}
-@supports not (height:100svh){
-  .hero{height:100vh;}
+  background:#f3efea;
+  line-height:0;                /* img 아래 빈 틈 제거 */
 }
 .hero__img{
   width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 32%;   /* js 가 config 값으로 덮어씁니다 */
+  height:auto;
+  display:block;
+}
+/* 사진이 없을 때만 자리를 잡아둡니다 */
+.hero__img.is-missing{
+  opacity:0;
+  height:70vh;
 }
 .hero__img.is-missing{opacity:0;}
 
@@ -150,19 +152,20 @@ a{color:inherit;}
 .hero__veil{
   position:absolute;
   inset:auto 0 0 0;
-  height:62%;
+  height:58%;
   background:linear-gradient(to bottom,
-    rgba(28,24,22,0) 0%,
-    rgba(28,24,22,.10) 38%,
-    rgba(28,24,22,.42) 78%,
-    rgba(28,24,22,.58) 100%);
+    rgba(26,22,20,0) 0%,
+    rgba(26,22,20,.16) 34%,
+    rgba(26,22,20,.46) 66%,
+    rgba(26,22,20,.66) 100%);
   pointer-events:none;
 }
 .hero__text{
   position:absolute;
   left:0;right:0;
-  bottom:calc(58px + env(safe-area-inset-bottom));
+  bottom:30px;
   padding:0 28px;
+  line-height:1.85;
   text-align:center;
   color:#fff;
   text-shadow:0 1px 14px rgba(0,0,0,.34);
@@ -191,36 +194,8 @@ a{color:inherit;}
 }
 .hero__when{margin-bottom:2px;}
 
-/* 아래로 내려가라는 표시 */
-.hero__down{
-  position:absolute;
-  left:50%;
-  bottom:calc(24px + env(safe-area-inset-bottom));
-  transform:translateX(-50%);
-  width:1px;height:26px;
-  overflow:hidden;
-  background:rgba(255,255,255,.3);
-}
-.hero__down span{
-  display:block;
-  width:100%;height:10px;
-  background:rgba(255,255,255,.95);
-  animation:heroDown 1.9s ease-in-out infinite;
-}
-@keyframes heroDown{
-  0%{transform:translateY(-12px);}
-  60%{transform:translateY(26px);}
-  100%{transform:translateY(26px);}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero__down span{animation:none;transform:none;}
-}
-
-/* 아주 낮은 화면(가로로 눕힌 폰 등)에서는 글씨를 줄입니다 */
-@media (max-height:620px){
-  .hero__names{font-size:20px;}
-  .hero__en{font-size:15px;margin-bottom:10px;}
-  .hero__text{bottom:calc(44px + env(safe-area-inset-bottom));}
+@media (max-width:360px){
+  .hero__text{bottom:26px;}
 }
 
 /* ---------- 3. 인사말 ---------- */
@@ -461,17 +436,39 @@ a{color:inherit;}
 .transport{text-align:left;display:grid;gap:4px;}
 .transport__item{
   border-top:1px solid var(--line);
-  padding:16px 2px 4px;
 }
 .transport__item:first-child{border-top:0;}
 .transport__head{
-  display:flex;align-items:center;gap:8px;
+  width:100%;
+  background:none;border:0;
+  display:flex;align-items:center;gap:9px;
+  padding:17px 2px;
   font-size:14px;
   letter-spacing:.06em;
-  margin:0 0 6px;
+  text-align:left;
 }
-.transport__head .ico{font-size:15px;}
-.transport__list{margin:0;padding:0;list-style:none;}
+.transport__head .ico{font-size:15px;line-height:1;}
+.transport__title{flex:1;}
+.transport__head .arw{
+  font-size:9px;
+  color:var(--ink-faint);
+  transition:transform .25s ease;
+}
+.transport__item.open .transport__head .arw{transform:rotate(180deg);}
+
+/* 펼쳐지는 부분 */
+.transport__body{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .3s ease;
+}
+.transport__item.open .transport__body{grid-template-rows:1fr;}
+.transport__list{
+  margin:0;padding:0;list-style:none;
+  overflow:hidden;
+  min-height:0;
+}
+.transport__item.open .transport__list{padding:0 2px 16px;}
 .transport__list li{
   position:relative;
   padding-left:11px;
@@ -849,4 +846,27 @@ a{color:inherit;}
 #snapBtn[disabled]{
   opacity:.45;
   cursor:default;
+}
+
+/* ---------- 7. 주차 안내 ---------- */
+.park__list{
+  list-style:none;
+  margin:0;padding:0;
+  text-align:left;
+}
+.park__list li{
+  position:relative;
+  padding-left:13px;
+  margin:10px 0;
+  font-size:13.5px;
+  line-height:1.95;
+  color:var(--ink-soft);
+}
+.park__list li::before{
+  content:'';
+  position:absolute;
+  left:0;top:.82em;
+  width:3px;height:3px;
+  border-radius:50%;
+  background:var(--accent-sf);
 }
