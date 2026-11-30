@@ -289,6 +289,7 @@ a{color:inherit;}
 .chip:hover{border-color:var(--accent-sf);color:var(--accent);}
 
 .copy{
+  position:relative;
   background:none;border:0;
   color:var(--accent);
   font-size:11.5px;
@@ -297,7 +298,22 @@ a{color:inherit;}
   border-radius:4px;
   flex:none;
 }
+/* 글씨는 그대로 두고 '손가락이 닿는 영역'만 44px 로 넓힙니다.
+   글씨 크기 그대로 두면 버튼이 35x20 밖에 안 되는데,
+   계좌번호 복사는 하객이 제일 많이 누르는 버튼이라 자꾸 빗나갑니다.
+   보이지 않는 판을 덮는 방식이라 줄 간격은 지금과 똑같이 유지됩니다.
+   버튼이 줄 맨 오른쪽에 있어서 넓어진 부분은 빈 자리에만 얹힙니다. */
+.copy::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:-10px;
+  right:-6px;
+  height:44px;
+  transform:translateY(-50%);
+}
 .copy:hover{background:rgba(177,135,126,.1);}
+.copy:active{background:rgba(177,135,126,.18);}
 
 /* ---------- 4. 날짜 / 캘린더 ---------- */
 .date__line{margin:0;font-size:16px;letter-spacing:.06em;}
