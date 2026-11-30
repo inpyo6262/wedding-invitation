@@ -543,27 +543,41 @@
 
       var body = el('div', 'acc__body');
       var inner = el('div', 'acc__inner');
-
-      if (!list.length) {
-        inner.appendChild(el('p', 'acc__empty', '준비 중입니다.'));
-      }
-
-      list.forEach(function (a) {
-        var item = el('div', 'acc__item');
-        var full = a.bank + ' ' + a.number;   /* 화면 표시용 — 복사는 번호만 */
-        item.innerHTML =
-          '<p class="acc__role">' + esc(a.label || '') + '</p>' +
-          '<p class="acc__num"><span class="txt">' + esc(full) + '</span>' +
-          '<button class="copy" type="button">복사</button></p>' +
-          (a.kakaopay ? '<a class="acc__kakao" href="' + esc(a.kakaopay) + '" target="_blank" rel="noopener">카카오페이로 송금</a>' : '');
-        item.querySelector('.copy').addEventListener('click', function () {
-          copyText(a.number, '계좌번호가 복사되었습니다');
-        });
-        inner.appendChild(item);
-      });
       body.appendChild(inner);
 
-      btn.addEventListener('click', function () { g.classList.toggle('open'); });
+      /* 계좌번호는 버튼을 누르기 전까지 아예 만들지 않습니다.
+         css 가 어떤 이유로든 말을 안 듣더라도 번호가 미리 보이지 않도록. */
+      var built = false;
+      function buildOnce() {
+        if (built) return;
+        built = true;
+
+        if (!list.length) {
+          inner.appendChild(el('p', 'acc__empty', '준비 중입니다.'));
+          return;
+        }
+
+        list.forEach(function (a) {
+          var item = el('div', 'acc__item');
+          var full = a.bank + ' ' + a.number;   /* 화면 표시용 — 복사는 번호만 */
+          item.innerHTML =
+            '<p class="acc__role">' + esc(a.label || '') + '</p>' +
+            '<p class="acc__num"><span class="txt">' + esc(full) + '</span>' +
+            '<button class="copy" type="button">복사</button></p>' +
+            (a.kakaopay ? '<a class="acc__kakao" href="' + esc(a.kakaopay) + '" target="_blank" rel="noopener">카카오페이로 송금</a>' : '');
+          item.querySelector('.copy').addEventListener('click', function () {
+            copyText(a.number, '계좌번호가 복사되었습니다');
+          });
+          inner.appendChild(item);
+        });
+      }
+
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () {
+        buildOnce();
+        var isOpen = g.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
       g.appendChild(btn);
       g.appendChild(body);
       wrap.appendChild(g);

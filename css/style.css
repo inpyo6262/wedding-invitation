@@ -524,7 +524,7 @@ a{color:inherit;}
   transition:grid-template-rows .32s ease;
 }
 .acc__group.open .acc__body{grid-template-rows:1fr;}
-.acc__inner{overflow:hidden;}
+.acc__inner{overflow:hidden;min-height:0;}
 .acc__empty{
   margin:0;
   padding:18px 2px;
