@@ -8,8 +8,10 @@
        images/_raw/01.jpg       ← 갤러리. 보여줄 순서대로 이름을 붙이세요.
        images/_raw/02.jpg
        images/_raw/share.jpg    ← (선택) 카톡 미리보기용. 없으면 main 으로 만듭니다.
-       images/_raw/timeline/01.jpg  ← (선택) '우리의 타임라인' 칸의 사진.
-       images/_raw/timeline/02.jpg     config.js 의 items 순서대로 들어갑니다.
+       images/_raw/timeline/01.jpg  ← (선택) '우리의 10년' 칸의 사진.
+       images/_raw/timeline/02.jpg     앞의 숫자가 몇 번째 칸인지를 뜻합니다.
+                                       01 02 08 09 처럼 띄엄띄엄 넣어도
+                                       1·2·8·9 번째 칸으로 제자리에 들어갑니다.
 
    확장자는 jpg / jpeg / png / heic 중 아무거나 됩니다.
    이름은 01, 02 … 처럼 자리수를 맞춰주세요. 그래야 10번이 2번 뒤로 가지 않습니다.
@@ -138,25 +140,44 @@ def box(im, size):
 
 
 def timeline_sources():
-    """images/_raw/timeline/ 안의 사진을 이름순으로"""
+    """images/_raw/timeline/ 안의 사진을 (몇 번째 칸, 파일) 짝으로 돌려줍니다.
+
+    파일 이름 앞의 숫자가 곧 칸 번호입니다. 08.jpg 는 여덟 번째 칸입니다.
+    그래서 사진이 있는 칸만 띄엄띄엄 채워도 자리가 밀리지 않습니다.
+    숫자로 시작하지 않는 이름은 뒤에 남는 칸부터 차례로 넣습니다.
+    """
     if not os.path.isdir(RAW_TL):
         return []
     files = []
     for e in EXTS:
         files += glob.glob(os.path.join(RAW_TL, "*." + e))
 
-    def key(f):
+    numbered, rest = {}, []
+    for f in sorted(set(files)):
         n = os.path.splitext(os.path.basename(f))[0]
         m = re.match(r"^(\d+)", n)
-        return (0, int(m.group(1)), n) if m else (1, 0, n.lower())
-    return sorted(set(files), key=key)
+        if m and int(m.group(1)) >= 1:
+            numbered.setdefault(int(m.group(1)), f)
+        else:
+            rest.append(f)
+
+    slot = 1
+    for f in sorted(rest, key=lambda p: os.path.basename(p).lower()):
+        while slot in numbered:
+            slot += 1
+        numbered[slot] = f
+        slot += 1
+
+    return sorted(numbered.items())
 
 
-def update_story_photos(paths):
-    """config.js 의 story.items 에 사진 경로를 순서대로 채웁니다.
+def update_story_photos(by_slot):
+    """config.js 의 story.items 에 사진 경로를 칸 번호대로 채웁니다.
 
-    story: { … } 블록 안에서만 바꿉니다. 사진이 모자라면 남는 칸은
-    빈 액자로 두고, 사진이 더 많으면 남는 사진은 쓰이지 않습니다.
+    by_slot 은 {1: '…/01.jpg', 8: '…/08.jpg'} 처럼 몇 번째 칸인지를
+    열쇠로 삼은 꾸러미입니다. story: { … } 블록 안에서만 바꾸고,
+    사진이 없는 칸은 빈 액자로 둡니다. 칸보다 사진이 많으면 남는 건
+    쓰이지 않습니다.
     """
     p = os.path.join(ROOT, "js", "config.js")
     s = io.open(p, encoding="utf-8").read()
@@ -168,19 +189,20 @@ def update_story_photos(paths):
         return 0
     block = s[start:end]
 
-    box = {"i": 0}
+    box = {"i": 0, "n": 0}
 
     def sub(m):
-        i = box["i"]
         box["i"] += 1
-        val = paths[i] if i < len(paths) else ""
+        val = by_slot.get(box["i"], "")
+        if val:
+            box["n"] += 1
         return m.group(1) + val + m.group(3)
 
     new_block = re.sub(r"(photo:\s*')([^']*)(')", sub, block)
     if new_block == block:
         return 0
     io.open(p, "w", encoding="utf-8", newline=chr(10)).write(s[:start] + new_block + s[end:])
-    return min(box["i"], len(paths))
+    return box["n"]
 
 
 def find_one(name):
@@ -256,16 +278,17 @@ def main():
         for old in glob.glob(os.path.join(TL, "*.jpg")):
             os.remove(old)
         print()
-        made = []
-        for i, f in enumerate(tls, 1):
+        made = {}
+        for slot, f in tls:
             im = load(f)
             cut = ImageOps.fit(im, TIMELINE_SIZE, Image.LANCZOS,
                                centering=(0.5, TIMELINE_FOCUS))
-            name = "%02d.jpg" % i
+            name = "%02d.jpg" % slot
             size = save(cut, os.path.join(TL, name))
             total += size
-            made.append("images/timeline/" + name)
-            print("타임라인 %2d  %-20s %dKB" % (i, os.path.basename(f), size // 1024))
+            made[slot] = "images/timeline/" + name
+            print("타임라인 %2d번 칸  %-20s %dKB"
+                  % (slot, os.path.basename(f), size // 1024))
         n = update_story_photos(made)
         if n:
             print("config.js 의 타임라인 사진 %d 장을 연결했습니다." % n)
