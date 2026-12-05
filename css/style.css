@@ -426,9 +426,8 @@ a{color:inherit;}
 /* 사진은 선에서 먼 쪽(바깥)에 붙입니다 */
 .tl__side--pic{justify-content:flex-start;}
 .tl__item:nth-child(even) .tl__side--pic{justify-content:flex-end;}
-/* 글은 선 가까운 쪽(안쪽)에 붙입니다 */
-.tl__side--text{text-align:left;}
-.tl__item:nth-child(even) .tl__side--text{text-align:right;}
+/* 글은 제 칸의 한가운데에 둡니다 */
+.tl__side--text{justify-content:center;text-align:center;}
 
 /* 연도를 사진 바깥에 띄워둡니다. 글자 높이만큼 칸이 길어지면
    점과 글이 사진 한가운데보다 아래로 내려가기 때문입니다. */
