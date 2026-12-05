@@ -123,7 +123,7 @@ const CONFIG = {
       { year: '2017.03', text: '대학 선후배로 처음 만난 우리',                          photo: 'images/timeline/01.jpg' },
       { year: '2020.09', text: '선후배에서 연인으로!',                                 photo: 'images/timeline/02.jpg' },
       { year: '2021.09', text: '첫 번째 기념일',                                      photo: 'images/timeline/03.jpg' },
-      { year: '2022.02', text: '함께 대학 졸업',                                      photo: '' },
+      { year: '2022.02', text: '함께 대학 졸업',                                      photo: 'images/timeline/04.jpg' },
       { year: '2022.09', text: '각자의 꿈을 향해,|대학원 입학',                        photo: '' },
       { year: '2023.09', text: '서울-포항 눈물의 장거리 연애',                          photo: '' },
       { year: '2024.09', text: '장거리 연애 베테랑',                                   photo: 'images/timeline/07.jpg' },
