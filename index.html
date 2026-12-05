@@ -169,16 +169,7 @@
     <div class="wreath" id="wreath"></div>
   </section>
 
-  <!-- ===== 10. 방명록 ===== -->
-  <section class="sec sec--gb reveal">
-    <h2 class="script">guestbook</h2>
-    <p class="gb__desc">신랑 신부에게 축하의 말을 남겨주세요.</p>
-    <button class="btn btn--solid" id="gbWrite" type="button">축하글 남기기 💐</button>
-    <div class="gb__list" id="gbList"></div>
-    <div class="gb__pager" id="gbPager"></div>
-  </section>
-
-  <!-- ===== 11. 푸터 ===== -->
+  <!-- ===== 10. 푸터 ===== -->
   <footer class="sec sec--foot reveal">
     <p class="foot__msg">행복하게 잘 살겠습니다.</p>
     <p class="script script--md" id="footNames"></p>
@@ -211,44 +202,9 @@
   <p class="lb__count" id="lbCount"></p>
 </div>
 
-<!-- ===== 방명록 작성 모달 ===== -->
-<div class="modal" id="mGb" hidden>
-  <div class="modal__dim" data-close></div>
-  <div class="modal__box" role="dialog" aria-modal="true" aria-label="축하글 남기기">
-    <h3 class="modal__title">축하글 남기기</h3>
-    <form id="gbForm" class="form">
-      <label class="field"><span>이름</span><input name="name" maxlength="12" required placeholder="성함을 남겨주세요"></label>
-      <label class="field"><span>비밀번호</span><input name="pw" type="password" maxlength="20" required placeholder="삭제할 때 필요해요 (4자 이상)"></label>
-      <label class="field"><span>축하 메시지</span><textarea name="msg" maxlength="300" rows="5" required placeholder="따뜻한 한마디를 남겨주세요"></textarea></label>
-      <p class="form__err" id="gbErr" hidden></p>
-      <div class="form__btns">
-        <button class="btn btn--line btn--sm" data-close type="button">취소</button>
-        <button class="btn btn--solid btn--sm" type="submit">남기기</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ===== 방명록 삭제 모달 ===== -->
-<div class="modal" id="mDel" hidden>
-  <div class="modal__dim" data-close></div>
-  <div class="modal__box" role="dialog" aria-modal="true" aria-label="축하글 삭제">
-    <h3 class="modal__title">축하글 삭제</h3>
-    <form id="delForm" class="form">
-      <label class="field"><span>비밀번호</span><input name="pw" type="password" maxlength="20" required placeholder="작성할 때 입력한 비밀번호"></label>
-      <p class="form__err" id="delErr" hidden></p>
-      <div class="form__btns">
-        <button class="btn btn--line btn--sm" data-close type="button">취소</button>
-        <button class="btn btn--solid btn--sm" type="submit">삭제</button>
-      </div>
-    </form>
-  </div>
-</div>
-
 <div class="toast" id="toast" hidden></div>
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/guestbook.js"></script>
 </body>
 </html>

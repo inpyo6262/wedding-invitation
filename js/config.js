@@ -30,10 +30,10 @@ const CONFIG = {
     nameEn: 'Jueun',
     relation: '딸',
     phone: '010-7938-0604',
-    father: { name: '황동한', phone: '', late: false },
-    mother: { name: '김혜란', phone: '', late: false },
+    father: { name: '황동한', phone: '010-2784-1691', late: false },
+    mother: { name: '김혜란', phone: '010-7510-9285', late: false },
     accounts: [
-      { label: '신부 황주은',   bank: '', number: '', kakaopay: '' },
+      { label: '신부 황주은',   bank: '하나', number: '391-911493-88907', kakaopay: '' },
       { label: '아버지 황동한', bank: '', number: '', kakaopay: '' },
       { label: '어머니 김혜란', bank: '', number: '', kakaopay: '' }
     ],
@@ -82,7 +82,16 @@ const CONFIG = {
           '경찰청·동북아역사재단 하차 — 간선 103, 150, 701, 704, 708, 709, 742, 750A, 750B, 752'
         ]
       }
-    ]
+    ],
+    // 교통편과 달리 접지 않고 그대로 펼쳐서 보여줍니다.
+    // lines 를 비우면 이 칸은 나오지 않습니다.
+    atm: {
+      icon: '🏧', title: 'ATM 위치',
+      lines: [
+        '본 건물 1층 이마트24 편의점 내',
+        '맞은편 한국경제신문사 건물 1층 우리은행 ATM'
+      ]
+    }
   },
 
   /* ---------- 4. 인사말 ---------- */
@@ -163,8 +172,9 @@ const CONFIG = {
     shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg'
   },
 
-  /* ---------- 11. Firebase 방명록 ---------- */
-  // Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹) 의 값입니다.
+  /* ---------- 11. Firebase ---------- */
+  // 방명록을 없앤 뒤로 지금은 아무 데서도 쓰지 않습니다.
+  // 나중에 하객 사진 받기를 붙일 때 쓰려고 남겨둡니다.
   // 이 키들은 웹에 공개되는 값이며, 실제 보안은 firestore.rules 가 담당합니다.
   firebase: {
     apiKey: 'AIzaSyDbZph_XP3-xHgWiC9j9AMJ5wUVjBeVCR4',
@@ -173,11 +183,6 @@ const CONFIG = {
     storageBucket: 'inpyo-f9105.firebasestorage.app',
     messagingSenderId: '901781141982',
     appId: '1:901781141982:web:45c16d294f8f6f0579454f'
-  },
-  guestbook: {
-    collection: 'guestbook',
-    pageSize: 5,
-    adminPassword: '' // 정해두면 어떤 글이든 이 비밀번호로 삭제 가능
   }
 };
 

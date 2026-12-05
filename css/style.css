@@ -68,7 +68,6 @@ a{color:inherit;}
 .sec--info,
 .sec--snap,
 .sec--acc,
-.sec--gb,
 .sec--foot{border-top:1px solid var(--line);}
 
 /* ---------- 공통 타이포 ---------- */
@@ -155,27 +154,29 @@ a{color:inherit;}
 }
 .hero__img.is-missing{opacity:0;}
 
-/* 글씨가 읽히도록 아래쪽만 살짝 어둡게 */
+/* 글씨가 위로 올라갔으므로 어둡게 하는 것도 위쪽입니다.
+   사진 아래쪽은 손대지 않습니다. */
 .hero__veil{
   position:absolute;
-  inset:auto 0 0 0;
-  height:58%;
+  inset:0 0 auto 0;
+  height:62%;
   background:linear-gradient(to bottom,
-    rgba(26,22,20,0) 0%,
-    rgba(26,22,20,.16) 34%,
-    rgba(26,22,20,.46) 66%,
-    rgba(26,22,20,.66) 100%);
+    rgba(26,22,20,.62) 0%,
+    rgba(26,22,20,.52) 26%,
+    rgba(26,22,20,.34) 52%,
+    rgba(26,22,20,.12) 78%,
+    rgba(26,22,20,0) 100%);
   pointer-events:none;
 }
 .hero__text{
   position:absolute;
   left:0;right:0;
-  bottom:30px;
+  top:30px;
   padding:0 28px;
   line-height:1.85;
   text-align:center;
   color:#fff;
-  text-shadow:0 1px 14px rgba(0,0,0,.34);
+  text-shadow:0 1px 12px rgba(0,0,0,.45);
 }
 .hero__en{
   font-family:var(--font-en);
@@ -202,7 +203,7 @@ a{color:inherit;}
 .hero__when{margin-bottom:2px;}
 
 @media (max-width:360px){
-  .hero__text{bottom:26px;}
+  .hero__text{top:24px;}
 }
 
 /* ---------- 3. 인사말 ---------- */
@@ -506,6 +507,32 @@ a{color:inherit;}
   background:var(--accent-sf);
 }
 
+/* ATM — 교통편과 달리 눌러서 여는 게 아니라 늘 펼쳐져 있습니다.
+   줄이 두 개뿐이라 굳이 접어둘 이유가 없습니다. */
+.atm{border-top:1px solid var(--line);}
+.atm__head{
+  display:flex;align-items:center;gap:9px;
+  margin:0;
+  padding:17px 2px 0;
+  font-size:14px;
+  letter-spacing:.06em;
+}
+.atm__head .ico{font-size:15px;line-height:1;}
+.atm__list{margin:0;padding:7px 2px 16px;list-style:none;}
+.atm__list li{
+  position:relative;
+  padding-left:11px;
+  font-size:13.3px;
+  line-height:1.9;
+  color:var(--ink-soft);
+}
+.atm__list li::before{
+  content:'';
+  position:absolute;left:0;top:13px;
+  width:3px;height:3px;border-radius:50%;
+  background:var(--accent-sf);
+}
+
 /* ---------- 7. 마음 전하실 곳 ---------- */
 .acc__desc{
   font-size:13.5px;
@@ -571,43 +598,6 @@ a{color:inherit;}
 }
 
 .wreath{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
-
-/* ---------- 8. 방명록 ---------- */
-.gb__desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 20px;line-height:1.9;}
-.gb__list{display:grid;gap:10px;margin-top:26px;text-align:left;}
-.gb__card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:16px 18px;
-}
-.gb__msg{margin:0;font-size:14px;line-height:1.95;color:var(--ink);white-space:pre-wrap;}
-.gb__foot{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-top:12px;
-  font-size:12px;
-  color:var(--ink-faint);
-}
-.gb__from{letter-spacing:.04em;}
-.gb__del{background:none;border:0;color:var(--ink-faint);font-size:11.5px;padding:2px 4px;}
-.gb__del:hover{color:var(--rose);}
-.gb__empty,.gb__note{
-  font-size:13px;
-  color:var(--ink-faint);
-  line-height:1.9;
-  padding:22px 10px;
-  text-align:center;
-}
-.gb__pager{display:flex;gap:6px;justify-content:center;margin-top:18px;}
-.gb__pager button{
-  background:none;border:0;
-  width:28px;height:28px;
-  border-radius:50%;
-  font-size:12.5px;
-  color:var(--ink-faint);
-  font-family:var(--font-en);
-}
-.gb__pager button.on{background:var(--accent);color:#fff;}
 
 /* ---------- 9. 푸터 ---------- */
 .foot__msg{margin:0;font-size:15px;letter-spacing:.04em;}
