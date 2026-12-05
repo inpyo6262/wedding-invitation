@@ -126,7 +126,7 @@ const CONFIG = {
       { year: '2022.02', text: '함께 대학 졸업',                                      photo: '' },
       { year: '2022.09', text: '각자의 꿈을 향해,|대학원 입학',                        photo: '' },
       { year: '2023.09', text: '서울-포항 눈물의 장거리 연애',                          photo: '' },
-      { year: '2024.09', text: '장거리 연애 베테랑',                                   photo: '' },
+      { year: '2024.09', text: '장거리 연애 베테랑',                                   photo: 'images/timeline/07.jpg' },
       { year: '2025.09', text: '프로포즈',                                            photo: 'images/timeline/08.jpg' },
       { year: '2027.03', text: '처음 만난 그 해|봄으로부터 10년,|드디어 결혼합니다!',    photo: 'images/timeline/09.jpg' }
     ]
