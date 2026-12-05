@@ -612,6 +612,20 @@
   /* ============================================================
      9. 푸터 · 공유
      ============================================================ */
+  /* ============================================================
+     배경색 — 한 칸 건너 한 칸
+     ============================================================ */
+  function paintSections() {
+    /* css 의 nth-child 로는 안 됩니다. 내용이 없어 숨긴 구역도
+       숫자를 세어버려서, 색이 두 번 연달아 나오거나 건너뜁니다.
+       그래서 다 그린 뒤에 '보이는 것만' 세어서 정합니다. */
+    var secs = [].slice.call(document.querySelectorAll('.page .sec'))
+      .filter(function (s) { return !s.hidden; });
+    secs.forEach(function (s, i) {
+      s.classList.toggle('tint', i % 2 === 1);
+    });
+  }
+
   function renderFooter() {
     $('footNames').textContent = (C.bride.nameEn || C.bride.name) + ' & ' + (C.groom.nameEn || C.groom.name);
     $('footWhere').textContent = PLACE;
@@ -775,6 +789,8 @@
   step('우리의 스냅', renderSnap);
   step('마음 전하실 곳', renderAccounts);
   step('푸터', renderFooter);
+  /* 어느 구역이 숨겨졌는지 다 정해진 뒤에 색을 깔아야 합니다 */
+  step('배경색', paintSections);
   step('모달', bindModals);
   step('복사 버튼', bindCopyButtons);
   step('공유', bindShare);

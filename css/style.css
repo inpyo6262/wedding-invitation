@@ -13,6 +13,7 @@
   --ink-soft:  #776f69;
   --ink-faint: #a39a93;
   --line:      #ece7e3;
+  --tint:      #f8f3f0;   /* 한 칸 건너 한 칸 까는 옅은 장밋빛 */
   --accent:    #b1877e;
   --accent-sf: #d8bdb6;
   --rose:      #c98f88;
@@ -60,15 +61,10 @@ a{color:inherit;}
 .sec--greeting{padding-top:46px;}
 .sec--foot{padding-bottom:72px;}
 
-/* 배경이 전부 흰색이므로 구역은 얇은 선으로 나눕니다.
-   인트로는 메인 사진 바로 아래라 선이 없어야 자연스럽습니다. */
-.sec--date,
-.sec--gallery,
-.sec--loc,
-.sec--info,
-.sec--snap,
-.sec--acc,
-.sec--foot{border-top:1px solid var(--line);}
+/* 구역은 한 칸 건너 한 칸 깔리는 배경색으로 나눕니다.
+   어느 칸에 색이 가는지는 js 가 정합니다 — 숨겨진 칸을 건너뛰어야
+   색이 두 번 연달아 나오지 않기 때문입니다. */
+.sec.tint{background:var(--tint);}
 
 /* ---------- 공통 타이포 ---------- */
 .script{
@@ -159,57 +155,48 @@ a{color:inherit;}
 }
 .hero__img.is-missing{opacity:0;}
 
-/* 글씨가 위로 올라갔으므로 어둡게 하는 것도 위쪽입니다.
-   사진 아래쪽은 손대지 않습니다. */
-.hero__veil{
-  position:absolute;
-  inset:0 0 auto 0;
-  height:62%;
-  background:linear-gradient(to bottom,
-    rgba(26,22,20,.62) 0%,
-    rgba(26,22,20,.52) 26%,
-    rgba(26,22,20,.34) 52%,
-    rgba(26,22,20,.12) 78%,
-    rgba(26,22,20,0) 100%);
-  pointer-events:none;
-}
+/* 사진을 어둡게 하지 않습니다. 글씨는 검은색으로 하늘 위에만 올립니다.
+   사진을 재보니 가운데 윗부분은 화면 기준 140px 까지가 깨끗한 하늘이고
+   그 아래부터 신랑 머리가 들어옵니다(사진 높이의 28%).
+   그래서 네 줄을 전부 합쳐 120px 안에 들어오도록 크기와 간격을 줄였습니다.
+   숫자를 건드리실 때는 이 한도를 넘지 않게 해주세요. */
+/* 사진 높이는 화면 폭을 따라가는데 글씨 크기가 px 로 고정이면,
+   폰이 작아질수록 하늘 칸만 좁아져서 글씨가 머리에 닿습니다.
+   그래서 크기와 간격을 전부 화면 폭(vw)에 맞춰 같이 줄어들게 했습니다.
+   min() 의 뒤쪽 px 값은 청첩장 최대 폭(440px)에서의 크기라,
+   그보다 넓은 화면에서는 더 커지지 않습니다. */
 .hero__text{
   position:absolute;
   left:0;right:0;
-  top:30px;
-  padding:0 28px;
-  line-height:1.85;
+  top:min(3.73vw, 16.4px);
+  padding:0 min(6.4vw, 28px);
   text-align:center;
-  color:#fff;
-  text-shadow:0 1px 12px rgba(0,0,0,.45);
+  color:#2b2724;
+  /* 하늘색 위의 검은 글씨라 윤곽이 묻히지 않게 흰 기운을 옅게 깔아둡니다 */
+  text-shadow:0 1px 9px rgba(255,255,255,.65), 0 0 2px rgba(255,255,255,.5);
 }
 .hero__en{
   font-family:var(--font-en);
   font-style:italic;
-  font-size:17px;
+  font-size:min(3.73vw, 16.4px);
   letter-spacing:.06em;
-  margin:0 0 14px;
-  opacity:.92;
+  line-height:1.25;
+  margin:0 0 min(2.67vw, 11.7px);
 }
 .hero__names{
-  font-size:23px;
+  font-size:min(5.33vw, 23.5px);
   letter-spacing:.06em;
-  margin:0 0 12px;
-  line-height:1.5;
+  line-height:1.35;
+  margin:0 0 min(2.4vw, 10.6px);
 }
 .hero__when,
 .hero__where{
   margin:0;
-  font-size:13.5px;
-  line-height:1.9;
+  font-size:min(3.33vw, 14.7px);
+  line-height:1.6;
   letter-spacing:.02em;
-  opacity:.94;
 }
-.hero__when{margin-bottom:2px;}
-
-@media (max-width:360px){
-  .hero__text{top:24px;}
-}
+.hero__when{margin-bottom:min(.53vw, 2.3px);}
 
 /* ---------- 3. 인사말 ---------- */
 .ornament{color:var(--accent-sf);margin:0 auto;width:190px;}
@@ -700,13 +687,12 @@ a{color:inherit;}
 .toast[hidden]{display:none;}
 
 /* ---------- 작은 화면 ---------- */
+/* 메인 사진 글씨는 여기서 건드리지 않습니다. 화면 폭에 맞춰
+   저절로 줄어들게 해뒀는데, 여기서 px 로 덮으면 다시 머리에 닿습니다. */
 @media (max-width:360px){
   body{font-size:14px;}
   .sec{padding:56px 20px;}
-  .script--lg{font-size:35px;}
-  .hero__names{font-size:20px;}
-  .hero__en{font-size:15px;}
-  .hero__when,.hero__where{font-size:12.5px;}
+  .script--lg{font-size:24px;}
   .tab{font-size:13px;padding:0 10px;}
   .greeting__body.is-acrostic{font-size:13.5px;}
   .transport__list li{font-size:12.5px;}
