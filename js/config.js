@@ -120,7 +120,7 @@ const CONFIG = {
     sub: '우리의 10년',
     // text 안의 | 는 '여기서 줄을 바꿔라' 는 뜻입니다. 빼면 칸 폭에 맞춰 저절로 나뉩니다.
     items: [
-      { year: '2017.03', text: '대학 선후배로 처음 만난 우리',                          photo: '' },
+      { year: '2017.03', text: '대학 선후배로 처음 만난 우리',                          photo: 'images/timeline/01.jpg' },
       { year: '2020.09', text: '선후배에서 연인으로!',                                 photo: '' },
       { year: '2021.09', text: '첫 번째 기념일',                                      photo: '' },
       { year: '2022.02', text: '함께 대학 졸업',                                      photo: '' },
