@@ -683,7 +683,7 @@
   }
 
   function renderFooter() {
-    $('footNames').textContent = (C.bride.nameEn || C.bride.name) + ' & ' + (C.groom.nameEn || C.groom.name);
+    $('footNames').textContent = (C.groom.nameEn || C.groom.name) + ' & ' + (C.bride.nameEn || C.bride.name);
     $('footWhere').textContent = PLACE;
     $('footWhen').textContent = DATE_DOT + ' ' + DOW_EN[WD.getDay()] + ' ' +
       String(WD.getHours()).padStart(2, '0') + ':' + String(WD.getMinutes()).padStart(2, '0');
