@@ -444,21 +444,6 @@
       tw.appendChild(item);
     });
 
-    /* ATM — 눌러서 여는 방식이 아니라 그대로 펼쳐둡니다 */
-    var atm = w.atm || {};
-    if ((atm.lines || []).length) {
-      var abox = el('div', 'atm');
-      abox.innerHTML =
-        '<p class="atm__head">' +
-          '<span class="ico">' + esc(atm.icon || '') + '</span>' +
-          '<span>' + esc(atm.title || 'ATM') + '</span>' +
-        '</p>' +
-        '<ul class="atm__list">' +
-        atm.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
-        '</ul>';
-      tw.appendChild(abox);
-    }
-
     /* 카카오맵 (키가 있을 때만) */
     if (C.kakao.mapKey && w.lat && w.lng) loadKakaoMap();
   }

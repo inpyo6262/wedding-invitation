@@ -595,38 +595,27 @@ a{color:inherit;}
   background:var(--accent-sf);
 }
 
-/* ATM — 교통편과 달리 눌러서 여는 게 아니라 늘 펼쳐져 있습니다.
-   줄이 두 개뿐이라 굳이 접어둘 이유가 없습니다. */
-.atm{border-top:1px solid var(--line);}
-.atm__head{
-  display:flex;align-items:center;gap:9px;
-  margin:0;
-  padding:17px 2px 0;
-  font-size:14px;
-  letter-spacing:.06em;
-}
-.atm__head .ico{font-size:15px;line-height:1;}
-.atm__list{margin:0;padding:7px 2px 16px;list-style:none;}
-.atm__list li{
-  position:relative;
-  padding-left:11px;
-  font-size:13.3px;
-  line-height:1.9;
-  color:var(--ink-soft);
-}
-.atm__list li::before{
-  content:'';
-  position:absolute;left:0;top:13px;
-  width:3px;height:3px;border-radius:50%;
-  background:var(--accent-sf);
-}
-
 /* ---------- 10. 마음 전하실 곳 ---------- */
 .acc__desc{
   font-size:13.5px;
   line-height:2;
   color:var(--ink-soft);
   margin:0 0 26px;
+}
+/* 화환 사양 안내. 계좌 아래에 가느다란 선을 두고 따로 둡니다. */
+.acc__note{
+  margin:28px auto 0;
+  max-width:20em;
+  font-size:13.3px;
+  line-height:1.95;
+  color:var(--ink-soft);
+}
+.acc__note::before{
+  content:'';
+  display:block;
+  width:26px;height:1px;
+  background:var(--accent-sf);
+  margin:0 auto 21px;
 }
 .acc{display:grid;gap:10px;text-align:left;}
 .acc__group{
