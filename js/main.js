@@ -278,7 +278,10 @@
 
       /* 글 쪽 */
       var side2 = el('div', 'tl__side tl__side--text');
-      side2.appendChild(el('p', 'tl__text', esc(it.text || '')));
+      /* config 의 text 안에 | 를 넣으면 그 자리에서 줄을 바꿉니다.
+         없으면 칸 폭에 맞춰 저절로 나뉩니다. */
+      side2.appendChild(el('p', 'tl__text',
+        esc(it.text || '').split('|').join('<br>')));
 
       li.appendChild(side1);
       li.appendChild(side2);

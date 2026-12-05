@@ -71,7 +71,7 @@ a{color:inherit;}
 .script{
   font-family:var(--font-sc);
   color:var(--accent);
-  font-weight:400;
+  font-weight:700;
   font-style:italic;
   /* 대문자는 글자끼리 붙어 보이므로 자간을 넉넉히 줍니다.
      마지막 글자 뒤에도 자간이 붙어 가운데가 틀어지는 걸 들여쓰기로 되돌립니다. */
@@ -423,9 +423,9 @@ a{color:inherit;}
 
 /* 좌우 두 칸은 폭이 똑같습니다. 그래야 선이 한가운데에 섭니다. */
 .tl__side{flex:1 1 0;min-width:0;display:flex;}
-/* 사진은 선에서 먼 쪽(바깥)에 붙입니다 */
-.tl__side--pic{justify-content:flex-start;}
-.tl__item:nth-child(even) .tl__side--pic{justify-content:flex-end;}
+/* 사진도 글도 제 칸 한가운데에 둡니다. 가운데 선을 기준으로
+   좌우가 똑같은 자리에 서게 됩니다. */
+.tl__side--pic{justify-content:center;}
 /* 글은 제 칸의 한가운데에 둡니다 */
 .tl__side--text{justify-content:center;text-align:center;}
 
@@ -450,8 +450,8 @@ a{color:inherit;}
   white-space:nowrap;
   font-family:var(--font-en);
   font-style:italic;
-  /* '2027. 03. 13' 이 가장 긴데, 작은 화면에서도 사진 폭을 크게 넘지 않게 */
-  font-size:clamp(13px, 3.9vw, 15.5px);
+  /* 작은 화면에서도 사진 폭을 크게 넘지 않게 */
+  font-size:clamp(15.5px, 4.7vw, 18.5px);
   letter-spacing:.05em;
   line-height:1.2;
   color:var(--accent);
