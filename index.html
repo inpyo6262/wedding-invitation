@@ -94,14 +94,23 @@
     <p class="dday__count" id="ddayCount"></p>
   </section>
 
-  <!-- ===== 5. 갤러리 ===== -->
+  <!-- ===== 5. 우리의 타임라인 ===== -->
+  <!-- 내용은 js 가 config.story 를 보고 채웁니다.
+       js 가 실패해도 빈 제목만 남지 않도록 처음에는 숨겨둡니다. -->
+  <section class="sec sec--story reveal" id="storySec" hidden>
+    <h2 class="script" id="storyScript">our story</h2>
+    <p class="story__sub" id="storySub"></p>
+    <ol class="tl" id="story"></ol>
+  </section>
+
+  <!-- ===== 6. 갤러리 ===== -->
   <section class="sec sec--gallery reveal">
     <h2 class="script">gallery</h2>
     <div class="gal" id="gallery"></div>
     <button class="btn btn--ghost" id="galToggle" type="button">사진 더보기</button>
   </section>
 
-  <!-- ===== 6. 오시는 길 ===== -->
+  <!-- ===== 7. 오시는 길 ===== -->
   <section class="sec sec--loc reveal">
     <h2 class="script">location</h2>
     <p class="loc__venue" id="locVenue"></p>
@@ -129,7 +138,7 @@
     <div class="transport" id="transport"></div>
   </section>
 
-  <!-- ===== 7. 안내 사항 (탭 · 좌우로 넘길 수 있습니다) ===== -->
+  <!-- ===== 8. 안내 사항 (탭 · 좌우로 넘길 수 있습니다) ===== -->
   <section class="sec sec--info reveal" id="secInfo" hidden>
     <h2 class="title" id="infoTitle">안내 사항</h2>
     <div class="tabs" id="infoTabs" role="tablist"></div>
@@ -137,7 +146,7 @@
     <div class="dots" id="infoDots" aria-hidden="true"></div>
   </section>
 
-  <!-- ===== 8. 우리의 스냅 ===== -->
+  <!-- ===== 9. 우리의 스냅 ===== -->
   <section class="sec sec--snap reveal" id="secSnap" hidden>
     <h2 class="title" id="snapTitle">우리의 스냅</h2>
     <p class="snap__desc" id="snapDesc"></p>
@@ -154,7 +163,7 @@
     <p class="snap__foot" id="snapFoot"></p>
   </section>
 
-  <!-- ===== 9. 마음 전하실 곳 ===== -->
+  <!-- ===== 10. 마음 전하실 곳 ===== -->
   <section class="sec sec--acc reveal" id="secAcc">
     <h2 class="title">마음 전하실 곳</h2>
     <p class="acc__desc">
@@ -166,7 +175,7 @@
     <div class="wreath" id="wreath"></div>
   </section>
 
-  <!-- ===== 10. 푸터 ===== -->
+  <!-- ===== 11. 푸터 ===== -->
   <footer class="sec sec--foot reveal">
     <p class="foot__msg">행복하게 잘 살겠습니다.</p>
     <p class="script script--md" id="footNames"></p>

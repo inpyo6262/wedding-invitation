@@ -8,6 +8,8 @@
        images/_raw/01.jpg       ← 갤러리. 보여줄 순서대로 이름을 붙이세요.
        images/_raw/02.jpg
        images/_raw/share.jpg    ← (선택) 카톡 미리보기용. 없으면 main 으로 만듭니다.
+       images/_raw/timeline/01.jpg  ← (선택) '우리의 타임라인' 칸의 사진.
+       images/_raw/timeline/02.jpg     config.js 의 items 순서대로 들어갑니다.
 
    확장자는 jpg / jpeg / png / heic 중 아무거나 됩니다.
    이름은 01, 02 … 처럼 자리수를 맞춰주세요. 그래야 10번이 2번 뒤로 가지 않습니다.
@@ -65,6 +67,11 @@ SHARE_SIZE = (1200, 630)
 # 0.05 씩 올리거나 내려보세요.
 SHARE_FOCUS = 0.55
 
+# 타임라인(우리의 이야기) 사진. 세로로 긴 아치 액자에 들어갑니다.
+# 화면에서는 작게 나오지만, 고화질 폰에서도 선명하도록 두 배로 만듭니다.
+TIMELINE_SIZE = (440, 550)          # 4:5
+TIMELINE_FOCUS = 0.38               # 얼굴이 잘리지 않도록 위쪽을 기준으로 잡습니다
+
 # jpg 품질. 82 정도면 눈으로는 차이를 못 느끼면서 용량이 꽤 줄어듭니다.
 QUALITY = 82
 
@@ -76,6 +83,8 @@ RAW = os.path.join(ROOT, "images", "_raw")
 OUT = os.path.join(ROOT, "images")
 GAL = os.path.join(OUT, "gallery")
 THUMB = os.path.join(GAL, "thumb")
+RAW_TL = os.path.join(RAW, "timeline")
+TL = os.path.join(OUT, "timeline")
 
 EXTS = ("jpg", "jpeg", "png", "webp", "heic", "HEIC", "JPG", "JPEG", "PNG")
 
@@ -126,6 +135,52 @@ def square(im, size):
 def box(im, size):
     """정해진 비율로 잘라냅니다. 세로 기준점은 SHARE_FOCUS. (카톡 미리보기용)"""
     return ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, SHARE_FOCUS))
+
+
+def timeline_sources():
+    """images/_raw/timeline/ 안의 사진을 이름순으로"""
+    if not os.path.isdir(RAW_TL):
+        return []
+    files = []
+    for e in EXTS:
+        files += glob.glob(os.path.join(RAW_TL, "*." + e))
+
+    def key(f):
+        n = os.path.splitext(os.path.basename(f))[0]
+        m = re.match(r"^(\d+)", n)
+        return (0, int(m.group(1)), n) if m else (1, 0, n.lower())
+    return sorted(set(files), key=key)
+
+
+def update_story_photos(paths):
+    """config.js 의 story.items 에 사진 경로를 순서대로 채웁니다.
+
+    story: { … } 블록 안에서만 바꿉니다. 사진이 모자라면 남는 칸은
+    빈 액자로 두고, 사진이 더 많으면 남는 사진은 쓰이지 않습니다.
+    """
+    p = os.path.join(ROOT, "js", "config.js")
+    s = io.open(p, encoding="utf-8").read()
+    start = s.find(chr(10) + "  story: {")
+    if start < 0:
+        return 0
+    end = s.find(chr(10) + "  },", start)
+    if end < 0:
+        return 0
+    block = s[start:end]
+
+    box = {"i": 0}
+
+    def sub(m):
+        i = box["i"]
+        box["i"] += 1
+        val = paths[i] if i < len(paths) else ""
+        return m.group(1) + val + m.group(3)
+
+    new_block = re.sub(r"(photo:\s*')([^']*)(')", sub, block)
+    if new_block == block:
+        return 0
+    io.open(p, "w", encoding="utf-8", newline=chr(10)).write(s[:start] + new_block + s[end:])
+    return min(box["i"], len(paths))
 
 
 def find_one(name):
@@ -194,6 +249,26 @@ def main():
         size = save(box(im, SHARE_SIZE), os.path.join(OUT, "share.jpg"))
         total += size
         print("카톡 공유 share.jpg         %sx%s  %dKB" % (SHARE_SIZE + (size // 1024,)))
+
+    # ---- 우리의 타임라인 ----
+    tls = timeline_sources()
+    if tls:
+        for old in glob.glob(os.path.join(TL, "*.jpg")):
+            os.remove(old)
+        print()
+        made = []
+        for i, f in enumerate(tls, 1):
+            im = load(f)
+            cut = ImageOps.fit(im, TIMELINE_SIZE, Image.LANCZOS,
+                               centering=(0.5, TIMELINE_FOCUS))
+            name = "%02d.jpg" % i
+            size = save(cut, os.path.join(TL, name))
+            total += size
+            made.append("images/timeline/" + name)
+            print("타임라인 %2d  %-20s %dKB" % (i, os.path.basename(f), size // 1024))
+        n = update_story_photos(made)
+        if n:
+            print("config.js 의 타임라인 사진 %d 장을 연결했습니다." % n)
 
     # ---- 갤러리 ----
     srcs = gallery_sources()

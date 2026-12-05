@@ -237,6 +237,58 @@
   var galSrcs = [];
   var lbIdx = 0;
 
+  /* ============================================================
+     5. 우리의 타임라인
+     ------------------------------------------------------------
+     한 칸(li)이 1년입니다. 사진이 아직 없으면 .ph 가 빈 액자를
+     그려주므로, 사진을 나중에 넣어도 자리가 흔들리지 않습니다.
+     ============================================================ */
+  function renderStory() {
+    var st = C.story || {};
+    var items = st.items || [];
+    var sec = $('storySec');
+    if (!sec) return;
+    if (st.enabled === false || !items.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+
+    $('storyScript').textContent = st.title || 'our story';
+    var sub = $('storySub');
+    if (st.sub) { sub.textContent = st.sub; } else { sub.hidden = true; }
+
+    var box = $('story');
+    items.forEach(function (it) {
+      /* 칸마다 reveal 을 붙입니다. 칸이 열 개라 섹션 하나로 묶으면
+         아래쪽 칸들이 화면 밖에서 나타났다 끝나버립니다. */
+      var li = el('li', 'tl__item reveal');
+      var ph = el('div', 'tl__photo ph');
+      if (it.photo) {
+        var img = new Image();
+        img.alt = (it.year || '') + ' ' + (it.text || '');
+        img.loading = 'lazy';
+        setImg(img, it.photo);
+        ph.appendChild(img);
+      }
+      var body = el('div', 'tl__body');
+      body.appendChild(el('p', 'tl__year', esc(it.year || '')));
+      body.appendChild(el('p', 'tl__text', esc(it.text || '')));
+      li.appendChild(ph);
+      li.appendChild(body);
+      box.appendChild(li);
+    });
+
+    /* 세로선을 첫 점부터 마지막 점까지로 잘라 맞춥니다.
+       칸 높이가 화면 폭에 따라 달라지므로 폭이 바뀌면 다시 잽니다. */
+    function fitLine() {
+      var f = box.firstElementChild, l = box.lastElementChild;
+      if (!f || !l) return;
+      box.style.setProperty('--tl-top', (f.offsetTop + f.offsetHeight / 2) + 'px');
+      box.style.setProperty('--tl-bottom',
+        (box.offsetHeight - (l.offsetTop + l.offsetHeight / 2)) + 'px');
+    }
+    fitLine();
+    window.addEventListener('resize', fitLine);
+  }
+
   function renderGallery() {
     var n = C.photos.galleryCount || 0;
     var wrap = $('gallery');
@@ -788,6 +840,7 @@
   step('인사말', renderGreeting);
   step('연락처', renderContact);
   step('날짜', renderDate);
+  step('타임라인', renderStory);
   step('갤러리', renderGallery);
   step('사진 확대', bindLightbox);
   step('오시는 길', renderLocation);

@@ -353,7 +353,111 @@ a{color:inherit;}
 .dday__count{margin:0;font-size:15px;color:var(--accent);letter-spacing:.03em;}
 .dday__count b{font-weight:700;}
 
-/* ---------- 5. 갤러리 ---------- */
+/* ---------- 5. 우리의 타임라인 ---------- */
+/* 왼쪽에 세로선을 하나 긋고, 그 위에 점을 찍어 해마다 한 칸씩 쌓습니다.
+   사진과 글의 좌우를 번갈아 두어 아래로 갈수록 지루해지지 않게 했습니다.
+   좌우 두 칸으로 완전히 쪼개지 않은 것은, 작은 폰에서 글 칸이 너무
+   좁아져 '각자 대학원 입학, 포항–서울 장거리 시작' 같은 줄이
+   네 줄로 끊기기 때문입니다. */
+.story__sub{
+  /* .script 아래 여백(30px)을 끌어올려 제목과 한 묶음으로 보이게 합니다 */
+  margin:-21px 0 34px;
+  font-size:14px;
+  letter-spacing:.06em;
+  color:var(--ink-soft);
+}
+
+.tl{
+  position:relative;
+  list-style:none;
+  margin:0;
+  padding:0;
+  text-align:left;
+}
+/* 세로선. 첫 점에서 시작해 마지막 점에서 끝나고, 양 끝은 흐려집니다.
+   어디서 끊을지는 js 가 재서 --tl-top / --tl-bottom 에 넣어줍니다.
+   js 가 못 돌면 아래 기본값으로 위아래 10px 만 비웁니다. */
+.tl::before{
+  content:'';
+  position:absolute;
+  left:5px;
+  top:var(--tl-top, 10px);
+  bottom:var(--tl-bottom, 10px);
+  width:1px;
+  background:linear-gradient(180deg,
+    rgba(216,189,182,0) 0,
+    var(--accent-sf) 10%,
+    var(--accent-sf) 90%,
+    rgba(216,189,182,0) 100%);
+}
+
+.tl__item{
+  position:relative;
+  display:flex;
+  /* 글을 사진 높이의 가운데에 둡니다. '1주년' 처럼 짧은 줄이
+     사진 위쪽에 붙어 아래가 휑해 보이는 걸 막습니다. */
+  align-items:center;
+  gap:15px;
+  padding-left:29px;
+}
+.tl__item + .tl__item{margin-top:28px;}
+/* 선 위의 점. 속을 채워서 선이 비쳐 보이지 않게 합니다
+   (칸마다 배경색이 달라져서, 배경색으로 선을 가리는 방법은 못 씁니다) */
+.tl__item::before{
+  content:'';
+  position:absolute;
+  left:1.5px;top:50%;
+  margin-top:-4px;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--accent-sf);
+}
+/* 마지막 칸 — 결혼하는 날입니다. 점을 진하게 하고 옅은 테를 두릅니다. */
+.tl__item:last-child::before{
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(177,135,126,.17);
+}
+/* 한 칸씩 좌우를 바꿉니다. 선과 점은 늘 왼쪽에 그대로 있습니다. */
+.tl__item:nth-child(even){
+  flex-direction:row-reverse;
+  text-align:right;
+}
+
+.tl__photo{
+  flex:none;
+  width:clamp(96px, 30vw, 132px);
+  aspect-ratio:4/5;
+  overflow:hidden;
+  /* 위가 둥근 아치 — 종이 청첩장의 사진 틀에서 따왔습니다.
+     가로·세로 반지름을 따로 적어야 어느 폭에서나 반원이 됩니다. */
+  border-radius:50% 50% 8px 8px / 42% 42% 6px 6px;
+  box-shadow:0 7px 20px rgba(74,68,64,.13);
+}
+.tl__photo::after{font-size:11px;}      /* 빈 액자 안의 '사진' 글씨 */
+
+.tl__body{
+  flex:1;
+  min-width:0;
+}
+.tl__year{
+  margin:0 0 7px;
+  font-family:var(--font-en);
+  font-style:italic;
+  font-size:19px;
+  letter-spacing:.07em;
+  line-height:1.2;
+  color:var(--accent);
+}
+.tl__text{
+  margin:0;
+  font-size:13.8px;
+  line-height:1.8;
+  color:var(--ink-soft);
+}
+.tl__item:last-child .tl__year{font-size:21px;color:var(--rose);}
+.tl__item:last-child .tl__text{color:var(--ink);}
+
+/* ---------- 6. 갤러리 ---------- */
 .gal{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -380,7 +484,7 @@ a{color:inherit;}
 .gal__cell.is-hidden{display:none;}
 #galToggle{margin-top:20px;}
 
-/* ---------- 6. 오시는 길 ---------- */
+/* ---------- 7. 오시는 길 ---------- */
 .loc__venue{margin:0;font-size:16.5px;letter-spacing:.04em;}
 .loc__hall{margin:4px 0 0;font-size:14.5px;color:var(--ink-soft);}
 .loc__when{margin:8px 0 0;font-size:13.5px;color:var(--ink-faint);letter-spacing:.03em;}
@@ -509,7 +613,7 @@ a{color:inherit;}
   background:var(--accent-sf);
 }
 
-/* ---------- 7. 마음 전하실 곳 ---------- */
+/* ---------- 10. 마음 전하실 곳 ---------- */
 .acc__desc{
   font-size:13.5px;
   line-height:2;
@@ -575,7 +679,7 @@ a{color:inherit;}
 
 .wreath{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
 
-/* ---------- 9. 푸터 ---------- */
+/* ---------- 11. 푸터 ---------- */
 .foot__msg{margin:0;font-size:15px;letter-spacing:.04em;}
 .foot__sub{margin:3px 0;font-size:12.5px;color:var(--ink-soft);letter-spacing:.03em;}
 .foot__share{display:flex;gap:8px;justify-content:center;margin-top:26px;}
@@ -686,7 +790,7 @@ a{color:inherit;}
   .transport__list li{font-size:12.5px;}
 }
 
-/* ---------- 7. 안내 사항 (탭) ---------- */
+/* ---------- 8. 안내 사항 (탭) ---------- */
 .tabs{
   display:flex;
   justify-content:center;
@@ -776,7 +880,7 @@ a{color:inherit;}
 }
 .dot.on{background:var(--accent-sf);transform:scale(1.35);}
 
-/* ---------- 8. 우리의 스냅 ---------- */
+/* ---------- 9. 우리의 스냅 ---------- */
 .snap__desc{
   margin:0 0 24px;
   font-size:14px;
