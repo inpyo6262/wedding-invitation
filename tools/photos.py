@@ -58,6 +58,13 @@ MAIN_WIDTH = 1200
 # 카톡 미리보기용 (가로:세로 비율이 정해져 있습니다)
 SHARE_SIZE = (1200, 630)
 
+# 카톡 미리보기는 가로로 길어서 세로를 잘라내야 합니다.
+# 사진의 세로 어디를 가운데로 삼을지 정합니다. 0=맨 위, 1=맨 아래.
+# 지금 사진은 위쪽에 'Wedding Day' 글씨가 있어서, 그 아래부터 잡도록
+# 조금 내려두었습니다. 사진을 바꾸신 뒤 글씨가 잘려 보이면 이 값을
+# 0.05 씩 올리거나 내려보세요.
+SHARE_FOCUS = 0.55
+
 # jpg 품질. 82 정도면 눈으로는 차이를 못 느끼면서 용량이 꽤 줄어듭니다.
 QUALITY = 82
 
@@ -117,8 +124,8 @@ def square(im, size):
 
 
 def box(im, size):
-    """정해진 비율로 가운데를 잘라냅니다. (카톡 미리보기용)"""
-    return ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, 0.35))
+    """정해진 비율로 잘라냅니다. 세로 기준점은 SHARE_FOCUS. (카톡 미리보기용)"""
+    return ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, SHARE_FOCUS))
 
 
 def find_one(name):

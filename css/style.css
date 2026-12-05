@@ -57,8 +57,9 @@ a{color:inherit;}
   padding:66px 26px;
   text-align:center;
 }
-.sec--intro{padding:62px 26px 34px;}
-.sec--greeting{padding-top:46px;}
+.sec--intro{padding:60px 26px 30px;}
+/* 인트로와 인사말은 배경이 같아 한 장으로 보입니다. 사이가 벌어지지 않게 붙여둡니다. */
+.sec--greeting{padding-top:10px;}
 .sec--foot{padding-bottom:72px;}
 
 /* 구역은 한 칸 건너 한 칸 깔리는 배경색으로 나눕니다.
@@ -99,11 +100,34 @@ a{color:inherit;}
   margin:16px auto 0;
 }
 
-.intro__sub{
+/* 사진에 있던 이름·날짜·장소가 여기로 내려왔습니다 */
+.intro__names{
+  margin:0 0 15px;
+  font-size:21px;
+  letter-spacing:.08em;
+  line-height:1.4;
+}
+.intro__when,
+.intro__where{
   margin:0;
+  font-size:14.5px;
+  line-height:1.8;
+  letter-spacing:.03em;
+  color:var(--ink-soft);
+}
+.intro__sub{
+  margin:24px 0 0;
   font-size:15px;
   color:var(--ink-soft);
   letter-spacing:.06em;
+}
+/* 위의 정보와 인사 한 줄을 가느다란 선으로 나눕니다 */
+.intro__sub::before{
+  content:'';
+  display:block;
+  width:26px;height:1px;
+  background:var(--accent-sf);
+  margin:0 auto 21px;
 }
 
 /* ---------- 리빌 애니메이션 ---------- */
@@ -155,48 +179,8 @@ a{color:inherit;}
 }
 .hero__img.is-missing{opacity:0;}
 
-/* 사진을 어둡게 하지 않습니다. 글씨는 검은색으로 하늘 위에만 올립니다.
-   사진을 재보니 가운데 윗부분은 화면 기준 140px 까지가 깨끗한 하늘이고
-   그 아래부터 신랑 머리가 들어옵니다(사진 높이의 28%).
-   그래서 네 줄을 전부 합쳐 120px 안에 들어오도록 크기와 간격을 줄였습니다.
-   숫자를 건드리실 때는 이 한도를 넘지 않게 해주세요. */
-/* 사진 높이는 화면 폭을 따라가는데 글씨 크기가 px 로 고정이면,
-   폰이 작아질수록 하늘 칸만 좁아져서 글씨가 머리에 닿습니다.
-   그래서 크기와 간격을 전부 화면 폭(vw)에 맞춰 같이 줄어들게 했습니다.
-   min() 의 뒤쪽 px 값은 청첩장 최대 폭(440px)에서의 크기라,
-   그보다 넓은 화면에서는 더 커지지 않습니다. */
-.hero__text{
-  position:absolute;
-  left:0;right:0;
-  top:min(3.73vw, 16.4px);
-  padding:0 min(6.4vw, 28px);
-  text-align:center;
-  color:#2b2724;
-  /* 하늘색 위의 검은 글씨라 윤곽이 묻히지 않게 흰 기운을 옅게 깔아둡니다 */
-  text-shadow:0 1px 9px rgba(255,255,255,.65), 0 0 2px rgba(255,255,255,.5);
-}
-.hero__en{
-  font-family:var(--font-en);
-  font-style:italic;
-  font-size:min(3.73vw, 16.4px);
-  letter-spacing:.06em;
-  line-height:1.25;
-  margin:0 0 min(2.67vw, 11.7px);
-}
-.hero__names{
-  font-size:min(5.33vw, 23.5px);
-  letter-spacing:.06em;
-  line-height:1.35;
-  margin:0 0 min(2.4vw, 10.6px);
-}
-.hero__when,
-.hero__where{
-  margin:0;
-  font-size:min(3.33vw, 14.7px);
-  line-height:1.6;
-  letter-spacing:.02em;
-}
-.hero__when{margin-bottom:min(.53vw, 2.3px);}
+/* 사진 위에는 글씨를 올리지 않습니다. 하늘 위의 검은 글씨는 구름에 묻혀
+   잘 안 보였습니다. 이름·날짜·장소는 바로 아래 인트로 칸으로 내렸습니다. */
 
 /* ---------- 3. 인사말 ---------- */
 .ornament{color:var(--accent-sf);margin:0 auto;width:190px;}
@@ -687,12 +671,16 @@ a{color:inherit;}
 .toast[hidden]{display:none;}
 
 /* ---------- 작은 화면 ---------- */
-/* 메인 사진 글씨는 여기서 건드리지 않습니다. 화면 폭에 맞춰
-   저절로 줄어들게 해뒀는데, 여기서 px 로 덮으면 다시 머리에 닿습니다. */
 @media (max-width:360px){
   body{font-size:14px;}
   .sec{padding:56px 20px;}
+  /* .sec 를 다시 적어서 인트로·인사말의 여백이 되돌아가 버립니다.
+     둘이 한 장으로 붙어 보이도록 여기서도 따로 적어둡니다. */
+  .sec--intro{padding:52px 20px 26px;}
+  .sec--greeting{padding-top:8px;}
   .script--lg{font-size:24px;}
+  .intro__names{font-size:19.5px;}
+  .intro__when,.intro__where{font-size:13.5px;}
   .tab{font-size:13px;padding:0 10px;}
   .greeting__body.is-acrostic{font-size:13.5px;}
   .transport__list li{font-size:12.5px;}

@@ -101,6 +101,7 @@
   /* ============================================================
      2. 메인 사진
      ============================================================ */
+  /* 사진은 첫 칸, 글씨는 그 아래 인트로 칸에 들어갑니다 */
   function renderHero() {
     setImg($('mainPhoto'), C.photos.main);
     $('heroNames').innerHTML = esc(C.groom.name) + ' &nbsp;·&nbsp; ' + esc(C.bride.name);
@@ -621,7 +622,12 @@
        그래서 다 그린 뒤에 '보이는 것만' 세어서 정합니다. */
     var secs = [].slice.call(document.querySelectorAll('.page .sec'))
       .filter(function (s) { return !s.hidden; });
-    secs.forEach(function (s, i) {
+    var i = 0;
+    secs.forEach(function (s) {
+      /* 인트로와 인사말은 한 장으로 봅니다. 색을 같이 가져가야
+         사진 바로 아래부터 인사말까지가 한 페이지로 읽힙니다. */
+      var sameAsPrev = s.classList.contains('sec--greeting');
+      if (!sameAsPrev) i++;
       s.classList.toggle('tint', i % 2 === 1);
     });
   }
