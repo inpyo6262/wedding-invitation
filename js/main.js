@@ -260,6 +260,10 @@
       /* 칸마다 reveal 을 붙입니다. 칸이 열 개라 섹션 하나로 묶으면
          아래쪽 칸들이 화면 밖에서 나타났다 끝나버립니다. */
       var li = el('li', 'tl__item reveal');
+
+      /* 사진 쪽 — 동그란 사진 아래에 연도를 적습니다 */
+      var side1 = el('div', 'tl__side tl__side--pic');
+      var pic = el('div', 'tl__pic');
       var ph = el('div', 'tl__photo ph');
       if (it.photo) {
         var img = new Image();
@@ -268,11 +272,16 @@
         setImg(img, it.photo);
         ph.appendChild(img);
       }
-      var body = el('div', 'tl__body');
-      body.appendChild(el('p', 'tl__year', esc(it.year || '')));
-      body.appendChild(el('p', 'tl__text', esc(it.text || '')));
-      li.appendChild(ph);
-      li.appendChild(body);
+      pic.appendChild(ph);
+      pic.appendChild(el('p', 'tl__year', esc(it.year || '')));
+      side1.appendChild(pic);
+
+      /* 글 쪽 */
+      var side2 = el('div', 'tl__side tl__side--text');
+      side2.appendChild(el('p', 'tl__text', esc(it.text || '')));
+
+      li.appendChild(side1);
+      li.appendChild(side2);
       box.appendChild(li);
     });
 
@@ -680,7 +689,8 @@
          사진 바로 아래부터 인사말까지가 한 페이지로 읽힙니다. */
       var sameAsPrev = s.classList.contains('sec--greeting');
       if (!sameAsPrev) i++;
-      s.classList.toggle('tint', i % 2 === 1);
+      /* 첫 칸은 흰색입니다. 그 다음부터 한 칸 건너 한 칸 색이 깔립니다. */
+      s.classList.toggle('tint', i % 2 === 0);
     });
   }
 

@@ -354,14 +354,15 @@ a{color:inherit;}
 .dday__count b{font-weight:700;}
 
 /* ---------- 5. 우리의 타임라인 ---------- */
-/* 왼쪽에 세로선을 하나 긋고, 그 위에 점을 찍어 해마다 한 칸씩 쌓습니다.
-   사진과 글의 좌우를 번갈아 두어 아래로 갈수록 지루해지지 않게 했습니다.
-   좌우 두 칸으로 완전히 쪼개지 않은 것은, 작은 폰에서 글 칸이 너무
-   좁아져 '각자 대학원 입학, 포항–서울 장거리 시작' 같은 줄이
-   네 줄로 끊기기 때문입니다. */
+/* 선을 가운데로 내리고, 한 칸씩 좌우를 바꿔 가며 쌓습니다.
+   사진은 선 바깥쪽, 글은 선 가까이에 둡니다.
+   글 칸이 화면의 절반밖에 안 되므로 좌우 여백을 평소보다 좁게 잡았습니다.
+   그래도 '각자 대학원 입학, 포항–서울 장거리 시작' 은 두세 줄로 나뉩니다. */
+.sec--story{padding-left:16px;padding-right:16px;}
+
 .story__sub{
   /* .script 아래 여백(30px)을 끌어올려 제목과 한 묶음으로 보이게 합니다 */
-  margin:-21px 0 34px;
+  margin:-21px 0 36px;
   font-size:14px;
   letter-spacing:.06em;
   color:var(--ink-soft);
@@ -372,15 +373,15 @@ a{color:inherit;}
   list-style:none;
   margin:0;
   padding:0;
-  text-align:left;
 }
-/* 세로선. 첫 점에서 시작해 마지막 점에서 끝나고, 양 끝은 흐려집니다.
+/* 가운데 세로선. 첫 점에서 시작해 마지막 점에서 끝나고, 양 끝은 흐려집니다.
    어디서 끊을지는 js 가 재서 --tl-top / --tl-bottom 에 넣어줍니다.
    js 가 못 돌면 아래 기본값으로 위아래 10px 만 비웁니다. */
 .tl::before{
   content:'';
   position:absolute;
-  left:5px;
+  left:50%;
+  margin-left:-.5px;
   top:var(--tl-top, 10px);
   bottom:var(--tl-bottom, 10px);
   width:1px;
@@ -394,67 +395,75 @@ a{color:inherit;}
 .tl__item{
   position:relative;
   display:flex;
-  /* 글을 사진 높이의 가운데에 둡니다. '1주년' 처럼 짧은 줄이
-     사진 위쪽에 붙어 아래가 휑해 보이는 걸 막습니다. */
   align-items:center;
-  gap:15px;
-  padding-left:29px;
+  /* 이 틈 한가운데로 선이 지나갑니다. 점보다 넉넉해야 글씨가 점에 닿지 않습니다. */
+  gap:30px;
 }
-.tl__item + .tl__item{margin-top:28px;}
+/* 연도가 사진 밖(아래)에 떠 있으므로, 아래 칸과 겹치지 않게 넉넉히 띄웁니다 */
+.tl__item + .tl__item{margin-top:46px;}
+/* 한 칸씩 좌우를 바꿉니다. 선과 점은 늘 가운데에 그대로 있습니다. */
+.tl__item:nth-child(even){flex-direction:row-reverse;}
+
 /* 선 위의 점. 속을 채워서 선이 비쳐 보이지 않게 합니다
    (칸마다 배경색이 달라져서, 배경색으로 선을 가리는 방법은 못 씁니다) */
 .tl__item::before{
   content:'';
   position:absolute;
-  left:1.5px;top:50%;
-  margin-top:-4px;
-  width:8px;height:8px;
+  left:50%;top:50%;
+  margin:-6.5px 0 0 -6.5px;
+  width:13px;height:13px;
   border-radius:50%;
   background:var(--accent-sf);
 }
 /* 마지막 칸 — 결혼하는 날입니다. 점을 진하게 하고 옅은 테를 두릅니다. */
 .tl__item:last-child::before{
   background:var(--accent);
-  box-shadow:0 0 0 4px rgba(177,135,126,.17);
-}
-/* 한 칸씩 좌우를 바꿉니다. 선과 점은 늘 왼쪽에 그대로 있습니다. */
-.tl__item:nth-child(even){
-  flex-direction:row-reverse;
-  text-align:right;
+  box-shadow:0 0 0 5px rgba(177,135,126,.16);
 }
 
+/* 좌우 두 칸은 폭이 똑같습니다. 그래야 선이 한가운데에 섭니다. */
+.tl__side{flex:1 1 0;min-width:0;display:flex;}
+/* 사진은 선에서 먼 쪽(바깥)에 붙입니다 */
+.tl__side--pic{justify-content:flex-start;}
+.tl__item:nth-child(even) .tl__side--pic{justify-content:flex-end;}
+/* 글은 선 가까운 쪽(안쪽)에 붙입니다 */
+.tl__side--text{text-align:left;}
+.tl__item:nth-child(even) .tl__side--text{text-align:right;}
+
+/* 연도를 사진 바깥에 띄워둡니다. 글자 높이만큼 칸이 길어지면
+   점과 글이 사진 한가운데보다 아래로 내려가기 때문입니다. */
+.tl__pic{position:relative;width:clamp(84px, 27vw, 112px);}
 .tl__photo{
-  flex:none;
-  width:clamp(96px, 30vw, 132px);
-  aspect-ratio:4/5;
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
   overflow:hidden;
-  /* 위가 둥근 아치 — 종이 청첩장의 사진 틀에서 따왔습니다.
-     가로·세로 반지름을 따로 적어야 어느 폭에서나 반원이 됩니다. */
-  border-radius:50% 50% 8px 8px / 42% 42% 6px 6px;
-  box-shadow:0 7px 20px rgba(74,68,64,.13);
+  box-shadow:0 6px 16px rgba(74,68,64,.13);
 }
-.tl__photo::after{font-size:11px;}      /* 빈 액자 안의 '사진' 글씨 */
+.tl__photo::after{font-size:10.5px;}    /* 빈 액자 안의 '사진' 글씨 */
 
-.tl__body{
-  flex:1;
-  min-width:0;
-}
 .tl__year{
-  margin:0 0 7px;
+  position:absolute;
+  left:0;right:0;
+  top:calc(100% + 10px);
+  margin:0;
+  text-align:center;
+  white-space:nowrap;
   font-family:var(--font-en);
   font-style:italic;
-  font-size:19px;
-  letter-spacing:.07em;
+  /* '2027. 03. 13' 이 가장 긴데, 작은 화면에서도 사진 폭을 크게 넘지 않게 */
+  font-size:clamp(13px, 3.9vw, 15.5px);
+  letter-spacing:.05em;
   line-height:1.2;
   color:var(--accent);
 }
 .tl__text{
   margin:0;
-  font-size:13.8px;
-  line-height:1.8;
+  font-size:13.5px;
+  line-height:1.85;
   color:var(--ink-soft);
 }
-.tl__item:last-child .tl__year{font-size:21px;color:var(--rose);}
+.tl__item:last-child .tl__year{color:var(--rose);}
 .tl__item:last-child .tl__text{color:var(--ink);}
 
 /* ---------- 6. 갤러리 ---------- */
@@ -781,6 +790,7 @@ a{color:inherit;}
   /* .sec 를 다시 적어서 인트로·인사말의 여백이 되돌아가 버립니다.
      둘이 한 장으로 붙어 보이도록 여기서도 따로 적어둡니다. */
   .sec--intro{padding:52px 20px 26px;}
+  .sec--story{padding-left:12px;padding-right:12px;}
   .sec--greeting{padding-top:8px;}
   .script--lg{font-size:24px;}
   .intro__names{font-size:19.5px;}
