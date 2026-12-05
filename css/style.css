@@ -21,7 +21,7 @@
   --maxw:      440px;
   --font-ko:   'Gowun Batang','Nanum Myeongjo',serif;
   --font-en:   'Cormorant Garamond',serif;
-  --font-sc:   'Parisienne',cursive;
+  --font-sc:   'Cormorant Garamond',serif;   /* 제목용 — 이탤릭 대문자로 씁니다 */
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -75,13 +75,18 @@ a{color:inherit;}
   font-family:var(--font-sc);
   color:var(--accent);
   font-weight:400;
-  letter-spacing:.02em;
+  font-style:italic;
+  /* 대문자는 글자끼리 붙어 보이므로 자간을 넉넉히 줍니다.
+     마지막 글자 뒤에도 자간이 붙어 가운데가 틀어지는 걸 들여쓰기로 되돌립니다. */
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  text-indent:.18em;
   margin:0 0 30px;
-  font-size:30px;
-  line-height:1.2;
+  font-size:23px;
+  line-height:1.35;
 }
-.script--lg{font-size:40px;margin-bottom:18px;}
-.script--md{font-size:30px;margin:14px 0 10px;}
+.script--lg{font-size:27px;margin-bottom:18px;}
+.script--md{font-size:23px;margin:14px 0 10px;}
 
 .title{
   font-size:17px;
