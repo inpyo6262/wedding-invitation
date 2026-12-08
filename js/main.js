@@ -723,15 +723,25 @@
         copyText(location.href, '링크가 복사되었습니다');
         return;
       }
+      /* 버튼이 가리키는 주소는 카카오에 등록된 우리 도메인이어야 합니다.
+         map.kakao.com 같은 남의 주소를 넣으면 카카오가 거절합니다.
+         그래서 '위치 보기' 도 우리 청첩장을 열되, #location 을 붙여
+         오시는 길 칸으로 바로 내려가게 합니다. */
+      var base = location.origin + location.pathname;
+      var here = { mobileWebUrl: base, webUrl: base };
+      var map = { mobileWebUrl: base + '#location', webUrl: base + '#location' };
       window.Kakao.Share.sendDefault({
         objectType: 'feed',
         content: {
           title: C.groom.name + ' ♥ ' + C.bride.name + ' 결혼합니다',
           description: DATE_KO + ' ' + DOW_FULL + ' ' + TIME_KO + '\n' + PLACE,
           imageUrl: C.kakao.shareImage || (location.origin + location.pathname.replace(/\/$/, '') + '/' + C.photos.main),
-          link: { mobileWebUrl: location.href, webUrl: location.href }
+          link: here
         },
-        buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: location.href, webUrl: location.href } }]
+        buttons: [
+          { title: '청첩장 보기', link: here },
+          { title: '위치 보기', link: map }
+        ]
       });
     });
   }
@@ -765,6 +775,20 @@
         copyText(t.textContent.trim(), '주소가 복사되었습니다');
       });
     });
+  }
+
+  /* 카카오톡의 '위치 보기' 로 들어오면 주소 끝에 #location 이 붙어 옵니다.
+     브라우저가 알아서 내려가긴 하는데, 그 시점엔 사진이 아직 안 떠서
+     위쪽 길이가 짧습니다. 그래서 엉뚱한 자리에 섭니다.
+     사진까지 다 뜬 뒤에 한 번 더 내려가 줍니다. */
+  function openHash() {
+    var id = (window.location.hash || '').slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    function go() { target.scrollIntoView({ block: 'start' }); }
+    go();
+    window.addEventListener('load', function () { setTimeout(go, 150); });
   }
 
   function bindReveal() {
@@ -856,4 +880,6 @@
   /* 이것만은 반드시 실행되어야 합니다.
      안 하면 모든 섹션이 opacity:0 인 채로 남아 흰 화면이 됩니다. */
   step('나타나기', bindReveal);
+  /* 나타나기 다음이어야 합니다. 그래야 내려간 칸이 바로 보입니다. */
+  step('주소 뒤 #위치', openHash);
 })();
