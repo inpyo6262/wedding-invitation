@@ -786,6 +786,10 @@
     if (!id) return;
     var target = document.getElementById(id);
     if (!target) return;
+    /* 이 자리에서 새로고침하면 브라우저가 '아까 보던 데'로 되돌려 놓습니다.
+       그게 우리 스크롤보다 늦게 와서 맨 위로 튕깁니다. 그것만 끕니다.
+       주소에 # 이 없는 보통 방문은 건드리지 않습니다. */
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     function go() { target.scrollIntoView({ block: 'start' }); }
     go();
     window.addEventListener('load', function () { setTimeout(go, 150); });
