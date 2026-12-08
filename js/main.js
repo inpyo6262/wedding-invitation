@@ -757,6 +757,11 @@
             title: C.groom.name + ' ♥ ' + C.bride.name + ' 결혼합니다',
             description: DATE_KO + ' ' + DOW_FULL + ' ' + TIME_KO + '\n' + PLACE,
             imageUrl: C.kakao.shareImage || (location.origin + location.pathname.replace(/\/$/, '') + '/' + C.photos.main),
+            /* 사진의 가로·세로를 같이 알려줍니다. 안 알려주면 카카오가
+               가로로 긴 카드라고 짐작하고 위아래를 잘라 버립니다.
+               알려주면 세로로 긴 사진도 그대로 통째로 보여줍니다. */
+            imageWidth: C.kakao.shareImageWidth || undefined,
+            imageHeight: C.kakao.shareImageHeight || undefined,
             link: here
           },
           buttons: [

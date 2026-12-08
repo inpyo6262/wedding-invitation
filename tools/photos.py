@@ -38,7 +38,7 @@ import sys
 import glob
 
 try:
-    from PIL import Image, ImageOps, ImageFilter
+    from PIL import Image, ImageOps
 except ImportError:
     sys.exit("Pillow 가 필요합니다:  pip install pillow")
 
@@ -59,14 +59,10 @@ THUMB_SIZE = 400
 # 첫 화면 사진의 가로 크기
 MAIN_WIDTH = 1200
 
-# 카톡 미리보기용 (가로:세로 비율이 정해져 있습니다)
-SHARE_SIZE = (1200, 630)
-
-# 카톡 카드는 사진을 안 자릅니다. 전체가 다 보입니다.
-# 다만 가로로 긴 카드라 옆에 자리가 남고, 그 자리를 같은 사진을
-# 흐리게 깔아 메웁니다. 이 값은 '그 흐린 뒷배경'의 세로 기준점입니다.
-# 0=맨 위, 1=맨 아래. 앞에 놓이는 사진에는 영향이 없습니다.
-SHARE_FOCUS = 0.55
+# 카톡 미리보기용. 가로 크기만 정합니다.
+# 세로는 사진이 가진 비율 그대로 따라갑니다. 그래서 한 군데도 안 잘립니다.
+# 카톡은 세로로 긴 사진도 그대로 보여줍니다.
+SHARE_WIDTH = 1200
 
 # 타임라인(우리의 이야기) 사진. 동그랗게 잘려 들어가므로 정사각으로 만듭니다.
 # 화면에서는 작게 나오지만, 고화질 폰에서도 선명하도록 네 배로 만듭니다.
@@ -133,33 +129,15 @@ def square(im, size):
     return ImageOps.fit(im, (size, size), Image.LANCZOS, centering=(0.5, 0.4))
 
 
-def box(im, size):
-    """카톡 미리보기 카드를 만듭니다. 사진은 한 군데도 안 잘립니다.
+def share_card(im):
+    """카톡 미리보기 사진을 만듭니다. 자르지도, 여백을 채우지도 않습니다.
 
-    카톡 카드는 가로로 긴 네모(1200x630)입니다. 그런데 우리 사진은
-    세로로 깁니다. 그냥 맞추면 위아래가 왕창 잘려 나갑니다.
-
-    그래서 잘라내는 대신 이렇게 합니다.
-      1) 사진을 크게 늘려 네모를 꽉 채운 뒤 뿌옇게 흐려서 뒤에 깝니다.
-      2) 그 위에 사진 전체를 통째로 가운데에 얹습니다.
-    옆에 남는 자리가 흐린 사진으로 메워져서 비어 보이지 않고,
-    가운데 사진은 한 군데도 안 잘립니다.
+    예전에는 가로로 긴 네모(1200x630)에 억지로 맞추느라 위아래를
+    잘라내거나, 옆에 흐린 배경을 깔아야 했습니다.
+    카톡은 세로로 긴 사진도 그대로 보여주므로, 이제 그냥 사진을
+    통째로 보냅니다. 가로 크기만 줄이고 비율은 건드리지 않습니다.
     """
-    W, H = size
-
-    # 1) 뒷배경 — 네모를 꽉 채우게 잘라 늘린 뒤 뿌옇게
-    back = ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, SHARE_FOCUS))
-    back = back.filter(ImageFilter.GaussianBlur(28))
-    # 뒤가 너무 또렷하면 앞사진과 뒤섞여 보입니다. 살짝 하얗게 눌러둡니다.
-    back = Image.blend(back, Image.new('RGB', size, (255, 255, 255)), 0.28)
-
-    # 2) 앞사진 — 네모 안에 '통째로' 들어가는 가장 큰 크기로
-    r = min(W / float(im.width), H / float(im.height))
-    fw, fh = max(1, int(round(im.width * r))), max(1, int(round(im.height * r)))
-    front = im.resize((fw, fh), Image.LANCZOS)
-
-    back.paste(front, ((W - fw) // 2, (H - fh) // 2))
-    return back
+    return fit_width(im, SHARE_WIDTH)
 
 
 def timeline_sources():
@@ -282,18 +260,20 @@ def main():
 
         # 카톡 미리보기 — 따로 안 주면 첫 화면 사진에서 만듭니다
         if not find_one("share"):
-            size = save(box(im, SHARE_SIZE), os.path.join(OUT, "share.jpg"))
+            card = share_card(im)
+            size = save(card, os.path.join(OUT, "share.jpg"))
             total += size
             print("카톡 공유 share.jpg         %sx%s  %dKB"
-                  % (SHARE_SIZE + (size // 1024,)))
+                  % (card.size + (size // 1024,)))
     else:
         print("! images/_raw/main.jpg 이 없어 첫 화면은 건너뜁니다")
 
     if find_one("share"):
         im = load(find_one("share"))
-        size = save(box(im, SHARE_SIZE), os.path.join(OUT, "share.jpg"))
+        card = share_card(im)
+        size = save(card, os.path.join(OUT, "share.jpg"))
         total += size
-        print("카톡 공유 share.jpg         %sx%s  %dKB" % (SHARE_SIZE + (size // 1024,)))
+        print("카톡 공유 share.jpg         %sx%s  %dKB" % (card.size + (size // 1024,)))
 
     # ---- 우리의 타임라인 ----
     tls = timeline_sources()

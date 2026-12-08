@@ -197,7 +197,12 @@ const CONFIG = {
     // 뒤의 ?v= 는 '새 사진'이라는 표시입니다. 카카오는 한 번 가져간
     // 사진을 주소 단위로 오래 쥐고 있어서, 사진만 바꿔 올리면 옛날
     // 것이 계속 나옵니다. 사진을 고칠 때마다 이 숫자를 올려주세요.
-    shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg?v=2'
+    shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg?v=3',
+    // 위 사진의 가로·세로 크기입니다. 이걸 알려줘야 카카오가 세로로 긴
+    // 사진을 안 자르고 그대로 보여줍니다. tools/photos.py 를 돌리면
+    // 화면에 'share.jpg  1200x1600' 처럼 찍히는데, 그 숫자를 적으세요.
+    shareImageWidth: 1200,
+    shareImageHeight: 1600
   },
 
   /* ---------- 12. Firebase ---------- */
