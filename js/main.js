@@ -720,6 +720,7 @@
 
     kBtn.addEventListener('click', function () {
       if (!window.Kakao || !window.Kakao.isInitialized()) {
+        toast('카카오 준비 중 — 링크를 복사했습니다');
         copyText(location.href, '링크가 복사되었습니다');
         return;
       }
@@ -730,20 +731,34 @@
       var base = location.origin + location.pathname;
       var here = { mobileWebUrl: base, webUrl: base };
       var map = { mobileWebUrl: base + '#location', webUrl: base + '#location' };
-      window.Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: {
-          title: C.groom.name + ' ♥ ' + C.bride.name + ' 결혼합니다',
-          description: DATE_KO + ' ' + DOW_FULL + ' ' + TIME_KO + '\n' + PLACE,
-          imageUrl: C.kakao.shareImage || (location.origin + location.pathname.replace(/\/$/, '') + '/' + C.photos.main),
-          link: here
-        },
-        buttons: [
-          { title: '청첩장 보기', link: here },
-          { title: '위치 보기', link: map }
-        ]
-      });
+      /* 카카오가 거절하면 아무 일도 안 일어나서, 누른 사람은 버튼이
+         고장 난 줄 압니다. 이유를 화면에 띄워 무엇이 문제인지 보이게 합니다. */
+      try {
+        var sent = window.Kakao.Share.sendDefault({
+          objectType: 'feed',
+          content: {
+            title: C.groom.name + ' ♥ ' + C.bride.name + ' 결혼합니다',
+            description: DATE_KO + ' ' + DOW_FULL + ' ' + TIME_KO + '\n' + PLACE,
+            imageUrl: C.kakao.shareImage || (location.origin + location.pathname.replace(/\/$/, '') + '/' + C.photos.main),
+            link: here
+          },
+          buttons: [
+            { title: '청첩장 보기', link: here },
+            { title: '위치 보기', link: map }
+          ]
+        });
+        if (sent && sent.catch) sent.catch(kakaoFailed);
+      } catch (e) {
+        kakaoFailed(e);
+      }
     });
+
+    function kakaoFailed(e) {
+      /* 알림은 한 줄만 보입니다. 뒤에 뜨는 '복사했습니다' 가 이유를
+         덮어버리므로, 둘을 한 문장으로 합쳐서 넘깁니다. */
+      var why = (e && (e.msg || e.message)) || '알 수 없는 이유';
+      copyText(location.href, '카톡 공유 실패(' + why + ') — 링크를 복사했습니다');
+    }
   }
 
   /* ============================================================
