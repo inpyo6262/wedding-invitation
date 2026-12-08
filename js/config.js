@@ -187,6 +187,12 @@ const CONFIG = {
   kakao: {
     jsKey: '5aed5c4fb377d084285e8fd03d3f3ca1',     // 카카오 JavaScript 키 → 넣으면 카카오톡 공유 활성화
     mapKey: '5aed5c4fb377d084285e8fd03d3f3ca1',    // 카카오맵 JavaScript 키 → 넣으면 실제 지도 표시
+    // 카카오 개발자 사이트에서 만든 '메시지 템플릿' 번호.
+    // 비워두면 코드가 직접 만든 카드로 보냅니다. 이 경우 버튼이
+    // 보낸 사람(나)에게는 안 보입니다. 번호를 넣으면 템플릿 쪽이
+    // 쓰이고, 거기서 '보낸 사람 버튼'까지 정할 수 있습니다.
+    // 만드는 법: 개발자 사이트 > 도구 > 메시지 템플릿 > 새 템플릿
+    templateId: '',
     // 공유 썸네일 (1200x630 가로 이미지) — index.html 의 og:image 와 같은 값이어야 합니다
     shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg'
   },

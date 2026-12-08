@@ -734,6 +734,23 @@
       /* 카카오가 거절하면 아무 일도 안 일어나서, 누른 사람은 버튼이
          고장 난 줄 압니다. 이유를 화면에 띄워 무엇이 문제인지 보이게 합니다. */
       try {
+        /* 템플릿 번호가 있으면 그쪽을 씁니다. 코드가 직접 만든 카드는
+           버튼이 '받는 사람'에게만 보이고 보낸 사람에게는 안 보입니다.
+           템플릿에서는 '보낸 사람 버튼'을 따로 정할 수 있습니다. */
+        if (C.kakao.templateId) {
+          var byTpl = window.Kakao.Share.sendCustom({
+            templateId: Number(C.kakao.templateId),
+            templateArgs: {
+              /* 템플릿에서 ${…} 로 쓰면 아래 값이 들어갑니다.
+                 템플릿에 글을 직접 적어두셨다면 이건 그냥 무시됩니다. */
+              title: C.groom.name + ' ♥ ' + C.bride.name + ' 결혼합니다',
+              description: DATE_KO + ' ' + DOW_FULL + ' ' + TIME_KO + '\n' + PLACE,
+              path: location.pathname
+            }
+          });
+          if (byTpl && byTpl.catch) byTpl.catch(kakaoFailed);
+          return;
+        }
         var sent = window.Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {
