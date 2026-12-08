@@ -38,7 +38,7 @@ import sys
 import glob
 
 try:
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageOps, ImageFilter
 except ImportError:
     sys.exit("Pillow 가 필요합니다:  pip install pillow")
 
@@ -62,11 +62,10 @@ MAIN_WIDTH = 1200
 # 카톡 미리보기용 (가로:세로 비율이 정해져 있습니다)
 SHARE_SIZE = (1200, 630)
 
-# 카톡 미리보기는 가로로 길어서 세로를 잘라내야 합니다.
-# 사진의 세로 어디를 가운데로 삼을지 정합니다. 0=맨 위, 1=맨 아래.
-# 지금 사진은 위쪽에 'Wedding Day' 글씨가 있어서, 그 아래부터 잡도록
-# 조금 내려두었습니다. 사진을 바꾸신 뒤 글씨가 잘려 보이면 이 값을
-# 0.05 씩 올리거나 내려보세요.
+# 카톡 카드는 사진을 안 자릅니다. 전체가 다 보입니다.
+# 다만 가로로 긴 카드라 옆에 자리가 남고, 그 자리를 같은 사진을
+# 흐리게 깔아 메웁니다. 이 값은 '그 흐린 뒷배경'의 세로 기준점입니다.
+# 0=맨 위, 1=맨 아래. 앞에 놓이는 사진에는 영향이 없습니다.
 SHARE_FOCUS = 0.55
 
 # 타임라인(우리의 이야기) 사진. 동그랗게 잘려 들어가므로 정사각으로 만듭니다.
@@ -135,8 +134,32 @@ def square(im, size):
 
 
 def box(im, size):
-    """정해진 비율로 잘라냅니다. 세로 기준점은 SHARE_FOCUS. (카톡 미리보기용)"""
-    return ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, SHARE_FOCUS))
+    """카톡 미리보기 카드를 만듭니다. 사진은 한 군데도 안 잘립니다.
+
+    카톡 카드는 가로로 긴 네모(1200x630)입니다. 그런데 우리 사진은
+    세로로 깁니다. 그냥 맞추면 위아래가 왕창 잘려 나갑니다.
+
+    그래서 잘라내는 대신 이렇게 합니다.
+      1) 사진을 크게 늘려 네모를 꽉 채운 뒤 뿌옇게 흐려서 뒤에 깝니다.
+      2) 그 위에 사진 전체를 통째로 가운데에 얹습니다.
+    옆에 남는 자리가 흐린 사진으로 메워져서 비어 보이지 않고,
+    가운데 사진은 한 군데도 안 잘립니다.
+    """
+    W, H = size
+
+    # 1) 뒷배경 — 네모를 꽉 채우게 잘라 늘린 뒤 뿌옇게
+    back = ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, SHARE_FOCUS))
+    back = back.filter(ImageFilter.GaussianBlur(28))
+    # 뒤가 너무 또렷하면 앞사진과 뒤섞여 보입니다. 살짝 하얗게 눌러둡니다.
+    back = Image.blend(back, Image.new('RGB', size, (255, 255, 255)), 0.28)
+
+    # 2) 앞사진 — 네모 안에 '통째로' 들어가는 가장 큰 크기로
+    r = min(W / float(im.width), H / float(im.height))
+    fw, fh = max(1, int(round(im.width * r))), max(1, int(round(im.height * r)))
+    front = im.resize((fw, fh), Image.LANCZOS)
+
+    back.paste(front, ((W - fw) // 2, (H - fh) // 2))
+    return back
 
 
 def timeline_sources():

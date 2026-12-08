@@ -194,7 +194,10 @@ const CONFIG = {
     // 만드는 법: 개발자 사이트 > 도구 > 메시지 템플릿 > 새 템플릿
     templateId: '',
     // 공유 썸네일 (1200x630 가로 이미지) — index.html 의 og:image 와 같은 값이어야 합니다
-    shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg'
+    // 뒤의 ?v= 는 '새 사진'이라는 표시입니다. 카카오는 한 번 가져간
+    // 사진을 주소 단위로 오래 쥐고 있어서, 사진만 바꿔 올리면 옛날
+    // 것이 계속 나옵니다. 사진을 고칠 때마다 이 숫자를 올려주세요.
+    shareImage: 'https://inpyo6262.github.io/wedding-invitation/images/share.jpg?v=2'
   },
 
   /* ---------- 12. Firebase ---------- */
